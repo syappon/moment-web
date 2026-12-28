@@ -1,0 +1,28 @@
+---
+// 自動で替わる欄の、下に並ぶ線。動きは scripts/rotate.ts
+interface Props { labels: string[] }
+const { labels } = Astro.props;
+---
+
+<div class="dots">
+  {labels.map((l, i) => <button type="button" class:list={{ on: i === 0 }} aria-label={l} aria-pressed={i === 0 ? 'true' : 'false'}></button>)}
+</div>
+
+<style is:global>
+  .dots { display: none; flex: 1; gap: 8px; }
+  .ready .dots { display: flex; }
+  .dots button { position: relative; flex: 0 1 44px; height: 44px; }
+  .dots button::before, .dots button::after { content: ''; position: absolute; inset: 21px 0 auto; height: 2px; background: #2b3332; }
+  .dots button::after { background: var(--neon); transform: scaleX(0); transform-origin: left; }
+  .dots .on::after { transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .auto .dots .on::after { animation: dot-fill 6s linear; }
+    .auto:is(:hover, :focus-within) .dots .on::after { animation-play-state: paused; }
+  }
+  @keyframes dot-fill { from { transform: scaleX(0); } }
+  @media (hover: hover) { .dots button:hover::before { background: var(--dim); } }
+</style>
+
+<script>
+  import '../scripts/rotate';
+</script>

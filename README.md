@@ -25,6 +25,7 @@
 - `links` に Instagram がある人は、個人ページに最新6件の写真が自動で出ます（公式のプロフィール埋め込み。公開アカウントのみ）。
 - SNS のロゴは `src/lib/icons.ts` にあります。
 - 書体は Helvetica Neue です。入っていない端末では、同梱の TeX Gyre Heros（Helvetica 系）で表示します。
+- `artists.ts` の `mono` を付けた人の個人ページは、ターミナル風の書体（JetBrains Mono と M PLUS 1 Code）になります。
 - 人の顔や車のナンバーが読める写真は、ぼかしてから入れてください。
 
 ## 手元で動かす

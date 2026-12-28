@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import About from '../components/About.astro';
 import Stage from '../components/Stage.astro';
 import Release from '../components/Release.astro';
-import PhotoSlider from '../components/PhotoSlider.astro';
+import PhotoShow from '../components/PhotoShow.astro';
 import Artists from '../components/Artists.astro';
 import { albums } from '../data/photos';
 import { releases } from '../data/releases';
@@ -16,6 +16,6 @@ const latest = releases[0];
   <Stage release={latest} heading />
   <About />
   <Release release={latest} />
-  <PhotoSlider photos={albums[0].photos} label="Photos" />
+  <PhotoShow photos={albums[0].photos} />
   <Artists />
 </Base>

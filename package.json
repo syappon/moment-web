@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/m-plus-1-code": "^6.0.0",
     "astro": "^7.5.3",
     "sharp": "^0.35.6"
   },

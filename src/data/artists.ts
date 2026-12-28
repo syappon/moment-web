@@ -13,6 +13,8 @@ export interface Artist {
   channel?: string;
   /** チャンネルのトップに固定している動画の ID。無ければ最新の動画が出る */
   video?: string;
+  /** 個人ページの文字を、ターミナル風の書体にする */
+  mono?: boolean;
   links: { icon: IconName; label: string; url: string }[];
 }
 
@@ -70,6 +72,7 @@ export const artists: Artist[] = [
     photo: 'scramble',
     channel: 'UC2Hyl9bnGjpehW9VHOPjPgA',
     video: 'VT9u4-TqV_4', // Nightscape EP の XFD
+    mono: true,
     links: [
       { icon: 'syappon', label: 'Website', url: 'https://syappon-music.com' },
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/syappon' },

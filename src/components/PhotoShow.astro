@@ -1,0 +1,34 @@
+---
+// トップページの写真。横長の写真が自動で替わり、押すと写真ページへ移る
+import { Image } from 'astro:assets';
+import Dots from './Dots.astro';
+import Icon from './Icon.astro';
+import type { Photo } from '../data/photos';
+import { path } from '../lib/url';
+
+interface Props { photos: Photo[] }
+const photos = Astro.props.photos.filter((p) => p.src.width > p.src.height);
+---
+
+<section aria-label="Photos" data-rotate>
+  <a class="frame" href={path('photos/')} aria-label="Photos">
+    {photos.map((p, i) => (
+      <Image class:list={{ on: i === 0 }} data-item src={p.src} alt={p.alt} widths={[640, 1040, 1600, 2000]} sizes="(min-width: 1120px) 1040px, 100vw" quality={80} loading="lazy" />
+    ))}
+  </a>
+  <div class="bar">
+    <Dots labels={photos.map((_, i) => `${i + 1} / ${photos.length}`)} />
+    <a class="more" href={path('photos/')}>Photos<Icon name="arrow" size={18} /></a>
+  </div>
+</section>
+
+<style>
+  .frame { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #0c1212; }
+  .frame:focus-visible { outline-offset: -2px; }
+  .frame :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity 1.2s, visibility 1.2s; }
+  .frame :global(img.on) { opacity: 1; visibility: visible; }
+  .bar { display: flex; justify-content: flex-end; align-items: center; gap: 24px; padding: 6px var(--edge); }
+  .more { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; transition: color 0.15s; }
+  @media (hover: hover) { .more:hover { color: var(--neon); } }
+  @media (min-width: 860px) { .frame { aspect-ratio: 16 / 9; } }
+</style>
