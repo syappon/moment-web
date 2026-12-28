@@ -1,4 +1,4 @@
-/* Helvetica Neue が入っていない Windows や Android では、Helvetica 系の TeX Gyre Heros で表示する */
+/* Helvetica Neue が入っていない Windows や Android では、Helvetica 系の TeX Gyre Heros で表示する。日本語の Noto JP は Base.astro で読み込む */
 @font-face { font-family: 'Heros'; src: url('../assets/fonts/heros-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Heros'; src: url('../assets/fonts/heros-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
@@ -15,7 +15,7 @@ html { background: var(--night); scroll-behavior: smooth; -webkit-text-size-adju
 body {
   margin: 0;
   color: var(--text);
-  font: 400 1rem/1.5 'Helvetica Neue', 'Heros', Helvetica, Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  font: 400 1rem/1.5 'Helvetica Neue', 'Heros', Helvetica, Arial, 'Noto JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { jpVersion } from '../lib/jpfont';
 import { absolute, path } from '../lib/url';
 
 interface Props {
@@ -17,6 +18,8 @@ interface Props {
 }
 const { title, description = site.description, noindex = false, overlay = false, bare = false, jsonLd = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// unicode-range があるので、日本語が出るページでだけ読み込まれる
+const jpFace = `@font-face{font-family:'Noto JP';src:url('${path(`fonts/jp.woff2?v=${jpVersion}`)}') format('woff2');font-weight:400;font-display:swap;unicode-range:U+3000-30FF,U+3400-9FFF,U+FF00-FFEF}`;
 ---
 
 <!doctype html>
@@ -28,6 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#050708" />
+    <style is:inline set:html={jpFace}></style>
     <link rel="icon" href={path('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={path('apple-touch-icon.png')} />
     <link rel="sitemap" href={path('sitemap-index.xml')} />

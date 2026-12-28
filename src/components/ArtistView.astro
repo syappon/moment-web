@@ -41,7 +41,7 @@ const tracks = releases.flatMap((r) => r.tracks.filter((t) => t.artist === a.id)
 
 <style>
   .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  .mono { font-family: 'JetBrains Mono Variable', 'M PLUS 1 Code Variable', ui-monospace, Menlo, monospace; }
+  .mono :is(.big, .name) { font-family: 'JetBrains Mono Variable', ui-monospace, Menlo, 'Noto JP', monospace; }
   .mono .big { letter-spacing: -0.05em; }
   .profile { display: grid; gap: 32px 40px; padding: clamp(24px, 3vw, 36px) var(--edge) clamp(48px, 5vw, 64px); }
   .big { margin-bottom: 14px; }

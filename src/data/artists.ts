@@ -13,7 +13,7 @@ export interface Artist {
   channel?: string;
   /** チャンネルのトップに固定している動画の ID。無ければ最新の動画が出る */
   video?: string;
-  /** 個人ページの文字を、ターミナル風の書体にする */
+  /** 個人ページの名前と曲名を、ターミナル風の書体にする */
   mono?: boolean;
   links: { icon: IconName; label: string; url: string }[];
 }

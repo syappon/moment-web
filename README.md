@@ -24,8 +24,8 @@
 - 個人ページの YouTube は、`artists.ts` の `video` に入れた動画（チャンネルのトップの固定動画）が出ます。本人が固定動画を替えたら、ここも直します。`video` が無い人は、`channel` の最新の動画が自動で出ます。
 - `links` に Instagram がある人は、個人ページに最新6件の写真が自動で出ます（公式のプロフィール埋め込み。公開アカウントのみ）。
 - SNS のロゴは `src/lib/icons.ts` にあります。
-- 書体は Helvetica Neue です。入っていない端末では、同梱の TeX Gyre Heros（Helvetica 系）で表示します。
-- `artists.ts` の `mono` を付けた人の個人ページは、ターミナル風の書体（JetBrains Mono と M PLUS 1 Code）になります。
+- 書体は Helvetica Neue です。入っていない端末では、同梱の TeX Gyre Heros（Helvetica 系）で表示します。日本語は Noto Sans JP で、`artists.ts` と `releases.ts` で使っている文字だけをビルドのたびに自動で切り出します（`src/lib/jpfont.ts`）。
+- `artists.ts` の `mono` を付けた人の個人ページは、名前と曲名だけがターミナル風の書体（JetBrains Mono）になります。
 - 人の顔や車のナンバーが読める写真は、ぼかしてから入れてください。
 
 ## 手元で動かす
