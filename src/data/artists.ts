@@ -7,6 +7,8 @@ export interface Artist {
   bio: string;
   /** 個人ページの上に出す写真（photos.ts の id） */
   photo: string;
+  /** YouTube のチャンネルID（UC から始まる）。新着の表示に使う */
+  channel?: string;
   links: { icon: IconName; label: string; url: string }[];
 }
 
@@ -17,6 +19,7 @@ export const artists: Artist[] = [
     // 出典: omoidelabel.bandcamp.com/album/sphere、indiegrab.jp/news/72940
     bio: 'プログレッシブハウスやコンプレクストロを手がける。TEMPLIME「Sphere」（OMOIDE LABEL）にリミックスで参加。',
     photo: 'orange',
+    channel: 'UCvT_nCd2wug9-Vts21h5TCQ',
     links: [
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/mejiro' },
       { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@mejir0_' },
@@ -29,6 +32,7 @@ export const artists: Artist[] = [
     // 出典: soundcloud.com/juicebeats_56
     bio: 'ヒップホップのトラックメイカー。ローファイやエモーショナルなビートを作る。momentでは写真も担当。',
     photo: 'taxi',
+    channel: 'UCviGZpl2fWJK-AG7DRfvW9w',
     links: [
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/juicebeats_56' },
       { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@Juicebeats_56' },
@@ -41,6 +45,7 @@ export const artists: Artist[] = [
     // 出典: roopepe09.booth.pm、towanouta.com/nekoshokudo
     bio: 'サークル「ねこしょくどう」を主宰し、バンドサウンドの東方アレンジを発表。アルバムに「アトリエにて」「猫に誘われて」など。',
     photo: 'viaduct',
+    channel: 'UCzdsVlA0KWYV-OOmne_LNHQ',
     links: [
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/roopepe' },
       { icon: 'youtube', label: 'YouTube（Nekoshokudo）', url: 'https://www.youtube.com/@Nekoshokudo09' },
@@ -53,9 +58,11 @@ export const artists: Artist[] = [
     // 出典: note.com/syappon、audiostock.jp/artists/48805
     bio: 'フリーBGM作家、個人ゲーム開発者。エレクトロニカ、8ビット、オーケストラなどを幅広く手がけ、Audiostockで200曲以上を販売中。',
     photo: 'scramble',
+    channel: 'UC2Hyl9bnGjpehW9VHOPjPgA',
     links: [
       { icon: 'syappon', label: 'Website', url: 'https://syappon-music.com' },
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/syappon' },
+      { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@syappon' },
     ],
   },
 ];

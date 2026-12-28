@@ -1,0 +1,28 @@
+---
+import type { Video } from '../lib/videos';
+import { dots } from '../lib/url';
+interface Props { list: Video[] }
+const { list } = Astro.props;
+---
+
+<ul>
+  {list.map((v) => (
+    <li>
+      <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">
+        <img src={v.thumb} alt="" width="1280" height="720" loading="lazy" />
+        <p class="title">{v.title}</p>
+        <time class="dim" datetime={v.date}>{dots(v.date)}</time>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { display: grid; gap: 32px clamp(16px, 2vw, 32px); }
+  a { display: block; transition: color 0.15s; }
+  img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0d1111; }
+  .title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 12px; overflow-wrap: anywhere; }
+  .dim { font-size: 0.875rem; color: var(--dim); }
+  @media (hover: hover) { a:hover { color: var(--neon); } }
+  @media (min-width: 700px) { ul { grid-template-columns: repeat(3, 1fr); } }
+</style>

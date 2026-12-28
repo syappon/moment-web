@@ -1,0 +1,12 @@
+---
+// 公式プレイヤー。本人が曲を上げれば、サイトを直さなくても並ぶ
+interface Props { url: string; name: string }
+const { url, name } = Astro.props;
+const src = `https://w.soundcloud.com/player/?${new URLSearchParams({ url, color: '#1f8f7c', visual: 'true', auto_play: 'false', hide_related: 'true', show_comments: 'false', show_reposts: 'false', show_teaser: 'false' })}`;
+---
+
+<iframe src={src} title={`${name} SoundCloud`} loading="lazy" allow="autoplay; encrypted-media"></iframe>
+
+<style>
+  iframe { width: 100%; height: clamp(360px, 40vw, 460px); background: #0d1111; }
+</style>
