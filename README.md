@@ -2,7 +2,7 @@
 
 音楽サークル moment の公式サイト。main に入ると、GitHub Pages に自動で公開されます。
 
-公開先: https://moment-sound.com/
+公開先: https://syappon.github.io/moment-web/
 
 ## 内容を変える
 
@@ -43,18 +43,15 @@ npm run build && npm run check
 
 ロゴやトップの写真を変えたら、`node scripts/make-images.mjs` で共有カードの画像を作り直します。
 
-## ドメイン
+## 独自ドメインにする
 
-`moment-sound.com` を GitHub Pages に向けています。DNS の値:
+1. `astro.config.mjs` の `site` を `https://新しいドメイン`、`base` を `/` に変える
+2. GitHub の Settings → Pages → Custom domain にドメインを入れ、表示される案内どおりに DNS を設定する
+3. Enforce HTTPS をオンにする
+4. Search Console に新しいドメインを登録する
+5. syappon-web の WORKS ページの埋め込み先（`works.php`、`en/works.php`、`nginx/default.conf` の `frame-src`）を新しいドメインに変える
 
-| 種類 | 名前 | 値 |
-|---|---|---|
-| A | @ | 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153 |
-| CNAME | www | syappon.github.io |
-
-GitHub 側は Settings → Pages の Custom domain に `moment-sound.com` を入れ、Enforce HTTPS をオンにします。以前の `syappon.github.io/moment-web/` へのアクセスは、GitHub が転送します。
-
-ドメインを変えるときは、`astro.config.mjs` の `site`、syappon-web の WORKS ページの埋め込み先（`works.php`、`en/works.php`、`nginx/default.conf` の `frame-src`）、Search Console の登録も変えます。
+以前の `syappon.github.io/moment-web/` へのアクセスは、GitHub が新しいドメインに転送します。
 
 ## 埋め込み用の小画面
 
