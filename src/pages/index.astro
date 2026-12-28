@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import About from '../components/About.astro';
 import Stage from '../components/Stage.astro';
 import Release from '../components/Release.astro';
 import PhotoShow from '../components/PhotoShow.astro';
@@ -14,7 +13,6 @@ const latest = releases[0];
 
 <Base title="moment | 音楽サークル" overlay jsonLd={[website(), circle(), album(latest)]}>
   <Stage release={latest} heading />
-  <About />
   <Release release={latest} />
   <PhotoShow photos={albums[0].photos} />
   <Artists />
