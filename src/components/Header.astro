@@ -1,0 +1,34 @@
+---
+import NeonLogo from './NeonLogo.astro';
+import { site } from '../data/site';
+import { path } from '../lib/url';
+const { overlay = false } = Astro.props;
+const nav = [
+  { label: '作品', href: path('#works') },
+  { label: '写真', href: path('photos/') },
+  { label: 'メンバー', href: path('#artists') },
+  ...(site.contactFormUrl ? [{ label: '問い合わせ', href: path('#contact') }] : []),
+];
+---
+
+<header class:list={['wrap', { overlay }]}>
+  {!overlay && <a class="home" href={path()}><NeonLogo state="flat" /></a>}
+  <nav aria-label="メインメニュー">
+    <ul>
+      {nav.map((n) => (
+        <li><a href={n.href} aria-current={Astro.url.pathname === n.href ? 'page' : undefined}>{n.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; min-height: 72px; }
+  .overlay { position: absolute; inset: 0 0 auto; z-index: 2; justify-content: flex-end; }
+  .home { width: 116px; flex: none; margin-left: -3px; transition: color 0.15s; }
+  ul { display: flex; gap: clamp(18px, 3vw, 36px); }
+  a { text-decoration: none; }
+  nav a { display: block; padding-block: 8px; font-size: 0.9375rem; line-height: 1.2; white-space: nowrap; transition: color 0.15s; }
+  nav a[aria-current] { color: var(--neon); }
+  @media (hover: hover) { nav a:hover, .home:hover { color: var(--neon); } }
+</style>

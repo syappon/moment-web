@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Release from '../../components/Release.astro';
+import { releases } from '../../data/releases';
+import { album, circle } from '../../lib/jsonld';
+import { path } from '../../lib/url';
+
+export function getStaticPaths() {
+  return releases.map((release) => ({ params: { slug: release.slug }, props: { release } }));
+}
+const { release } = Astro.props;
+---
+
+<Base title={`${release.title} | moment`} description={release.description} jsonLd={[circle(), album(release)]}>
+  <Release release={release} heading="h1" />
+  <p class="wrap more"><a class="link" href={path('photos/')}>写真集を見る</a></p>
+</Base>
+
+<style>
+  .more { padding-top: 48px; }
+</style>

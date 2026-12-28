@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import NeonLogo from '../components/NeonLogo.astro';
+import Release from '../components/Release.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Artists from '../components/Artists.astro';
+import hero from '../assets/photos/tokyo-station.jpg';
+import { featured, photos } from '../data/photos';
+import { releases } from '../data/releases';
+import { site } from '../data/site';
+import { album, circle, website } from '../lib/jsonld';
+import { dateJa, path } from '../lib/url';
+
+const latest = releases[0];
+---
+
+<Base title={`moment | 音楽サークル公式サイト ${latest.title}`} overlay jsonLd={[website(), circle(), album(latest)]}>
+  <div class="hero">
+    <Image class="bg" src={hero} alt="雨に濡れた広場に灯りが映る、夜の東京駅前" widths={[640, 1000]} sizes="max(100vw, 100vh)" quality={88} loading="eager" fetchpriority="high" />
+    <h1><NeonLogo state="ignite" /></h1>
+    <a class="next" href="#works"><strong>{latest.title}</strong>を聴く</a>
+  </div>
+
+  <Release release={latest} titleHref={path(`works/${latest.slug}/`)} />
+
+  <section class="wrap section">
+    <div class="row-head">
+      <h2>写真</h2>
+      <a class="link" href={path('photos/')}>写真集を見る（{photos.length}枚）</a>
+    </div>
+    <PhotoGrid rows={[featured]} compact />
+  </section>
+
+  <Artists />
+
+  <section class="wrap section about" id="about">
+    <h2>momentについて</h2>
+    <div class="body">
+      <p>
+        momentは、Mejiro、Juicebeats、Roopepe、syapponの4人による音楽サークルです。{dateJa(latest.date)}の同人音楽即売会{latest.event}で、夜の都心をテーマにした1作目「{latest.title}」を発表しました。
+      </p>
+      <p>
+        収録曲は、プログレッシブハウス、ヒップホップ、シティポップ、ローファイ、ボタニカ。サイトの写真はJuicebeatsが撮影しています。
+      </p>
+      {site.contactFormUrl && (
+        <p id="contact">
+          作品やサークルへのお問い合わせは、<a class="link" href={site.contactFormUrl} target="_blank" rel="noopener">お問い合わせフォーム</a>からお送りください。
+        </p>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; height: 100svh; min-height: 480px; display: grid; place-items: center; overflow: hidden; }
+  .hero :global(.bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 96%; filter: brightness(0.72); }
+  h1 { position: relative; width: min(76vw, 860px); line-height: 0; }
+  .next {
+    position: absolute; left: 0; bottom: 0; padding: 18px clamp(20px, 2.4vw, 36px) 18px var(--edge);
+    background: var(--night); line-height: 1.4; text-decoration: none; transition: color 0.15s;
+  }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 24px; }
+  .about { display: grid; gap: 20px; }
+  .body { display: grid; gap: 1.2em; max-width: 40em; }
+  @media (hover: hover) { .next:hover { color: var(--neon); } }
+  @media (min-width: 960px) { .about { grid-template-columns: var(--cols); column-gap: var(--col-gap); } }
+</style>

@@ -1,0 +1,48 @@
+@import '@fontsource/zen-kaku-gothic-new/400.css';
+@import '@fontsource/zen-kaku-gothic-new/700.css';
+
+:root {
+  --night: #06090a;
+  --text: #dfe8e5;
+  --dim: #93a39f;
+  --rule: #1d2726;
+  --neon: #8ff5e0;
+  --edge: clamp(20px, 4vw, 64px);
+  /* 左に大きい列、右に細い列。作品・メンバー・紹介文で縦の線を揃える */
+  --cols: minmax(0, 1.55fr) minmax(340px, 1fr);
+  --col-gap: clamp(28px, 3.4vw, 52px);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 1rem/1.9 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  font-feature-settings: 'palt';
+  letter-spacing: 0.02em;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, iframe { display: block; max-width: 100%; border: 0; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; }
+h1, h2, h3 { font-weight: 700; line-height: 1.35; letter-spacing: 0.01em; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 4px; }
+[id] { scroll-margin-top: 80px; }
+
+.wrap { padding-inline: var(--edge); max-width: 1520px; margin-inline: auto; }
+.section { padding-block: clamp(72px, 10vw, 144px) 0; }
+.dim { color: var(--dim); }
+.link { text-decoration: underline; text-decoration-color: #4c5f5b; transition: color 0.15s, text-decoration-color 0.15s; }
+.num { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+@media (hover: hover) {
+  .link:hover { color: var(--neon); text-decoration-color: currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

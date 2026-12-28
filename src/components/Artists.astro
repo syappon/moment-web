@@ -1,0 +1,30 @@
+---
+import { artists } from '../data/artists';
+---
+
+<section class="wrap section" id="artists">
+  <h2>メンバー</h2>
+  <ul class="list">
+    {artists.map((a) => (
+      <li>
+        <h3>{a.name}</h3>
+        <ul class="links">
+          {a.links.map((l) => (
+            <li><a class="link" href={l.url} target="_blank" rel="noopener" aria-label={`${a.name}の${l.label}`}>{l.label}</a></li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .list { margin-top: 28px; border-top: 1px solid var(--rule); }
+  .list > li { display: grid; gap: 6px var(--col-gap); padding-block: 22px; border-bottom: 1px solid var(--rule); }
+  h3 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); line-height: 1.2; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .links a { display: block; padding-block: 5px; }
+  @media (min-width: 960px) {
+    .list > li { grid-template-columns: var(--cols); align-items: baseline; }
+  }
+</style>
