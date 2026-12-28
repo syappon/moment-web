@@ -1,12 +1,13 @@
 ---
-// SoundCloud と YouTube の公式プレイヤー。本人が投稿すれば、サイトを直さなくても新しくなる
+// SoundCloud と YouTube の公式プレイヤー
 import SoundCloud from './SoundCloud.astro';
 import type { Artist } from '../data/artists';
 interface Props { artist: Artist }
 const { artist: a } = Astro.props;
 const soundcloud = a.links.find((l) => l.icon === 'soundcloud')?.url;
-// 投稿した動画の再生リスト（新しい順、ショートは除く）。ID はチャンネルIDの頭の UC を UULF に変えたもの
-const yt = a.channel && `https://www.youtube-nocookie.com/embed/videoseries?list=${a.channel.replace(/^UC/, 'UULF')}`;
+// 固定の動画があればそれを、無ければ投稿した動画の再生リストを出す（新しい順、ショートは除く）。ID はチャンネルIDの頭の UC を UULF に変えたもの
+const player = a.video ?? (a.channel && `videoseries?list=${a.channel.replace(/^UC/, 'UULF')}`);
+const yt = player && `https://www.youtube-nocookie.com/embed/${player}`;
 ---
 
 <section>

@@ -11,6 +11,8 @@ export interface Artist {
   photo: string;
   /** YouTube のチャンネルID（UC から始まる）。個人ページのプレイヤーに使う */
   channel?: string;
+  /** チャンネルのトップに固定している動画の ID。無ければ最新の動画が出る */
+  video?: string;
   links: { icon: IconName; label: string; url: string }[];
 }
 
@@ -51,6 +53,7 @@ export const artists: Artist[] = [
     short: '「ねこしょくどう」主宰。バンドサウンドの東方アレンジ。',
     photo: 'viaduct',
     channel: 'UCzdsVlA0KWYV-OOmne_LNHQ',
+    video: '8cJ5LfLC-rM', // 【東方Vocal】遠い星を望む
     links: [
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/roopepe' },
       { icon: 'youtube', label: 'YouTube（Nekoshokudo）', url: 'https://www.youtube.com/@Nekoshokudo09' },
@@ -66,6 +69,7 @@ export const artists: Artist[] = [
     short: 'フリーBGM作家、個人ゲーム開発者。',
     photo: 'scramble',
     channel: 'UC2Hyl9bnGjpehW9VHOPjPgA',
+    video: 'VT9u4-TqV_4', // Nightscape EP の XFD
     links: [
       { icon: 'syappon', label: 'Website', url: 'https://syappon-music.com' },
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/syappon' },
