@@ -5,9 +5,10 @@ import { site } from '../data/site';
 import { absolute } from './url';
 
 const circleId = () => absolute() + '#moment';
-const person = (id: string) => {
+export const person = (id: string) => {
   const a = artist(id);
-  return { '@type': 'MusicGroup', name: a.name, sameAs: a.links.map((l) => l.url) };
+  const url = absolute(`artists/${a.id}/`);
+  return { '@type': 'MusicGroup', '@id': `${url}#artist`, name: a.name, url, description: a.bio, sameAs: a.links.map((l) => l.url) };
 };
 
 export const circle = () => ({
@@ -48,6 +49,6 @@ export const album = (r: Release) => ({
     position: i + 1,
     name: t.title,
     genre: t.genres,
-    byArtist: person(t.artist),
+    byArtist: { '@type': 'MusicGroup', '@id': absolute(`artists/${t.artist}/`) + '#artist', name: artist(t.artist).name },
   })),
 });

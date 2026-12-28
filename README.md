@@ -11,13 +11,14 @@
 | 変えたいもの | ファイル |
 |---|---|
 | 作品、曲、BOOTH の URL | `src/data/releases.ts` |
-| メンバーと SNS | `src/data/artists.ts` |
+| メンバーの紹介文と SNS | `src/data/artists.ts` |
 | 写真と並び順 | `src/data/photos.ts`（画像は `src/assets/photos/`） |
 | Googleフォームの URL、サイトの説明 | `src/data/site.ts` |
 
 - BOOTH の URL（`boothUrl`）を入れるとカートのアイコンが、Googleフォームの URL（`contactFormUrl`）を入れるとメールのアイコンが出ます。空の間は何も出ません。
 - 新しい作品は `releases.ts` の先頭に足します。トップページには先頭の作品が出て、作品ページは自動でできます。
-- 画面の文字は英語とロゴが基本です。日本語は紹介文（`site.ts` の `intro`）だけにしています。
+- 画面の文字は英語とロゴが基本です。日本語はサークルの紹介文（`site.ts` の `intro`）と、個人ページの紹介文（`artists.ts` の `bio`）だけにしています。
+- `bio` には確かめられる事実だけを書き、出典をコメントに残します。
 - SNS のロゴは `src/lib/icons.ts` にあります。
 - 書体は Helvetica Neue です。入っていない端末では、同梱の TeX Gyre Heros（Helvetica 系）で表示します。
 - 人の顔や車のナンバーが読める写真は、ぼかしてから入れてください。

@@ -3,6 +3,10 @@ import type { IconName } from '../lib/icons';
 export interface Artist {
   id: string;
   name: string;
+  /** 紹介文。公開プロフィールなどで確かめた事実だけを書く（出典はコメントに残す） */
+  bio: string;
+  /** 個人ページの上に出す写真（photos.ts の id） */
+  photo: string;
   links: { icon: IconName; label: string; url: string }[];
 }
 
@@ -10,6 +14,9 @@ export const artists: Artist[] = [
   {
     id: 'mejiro',
     name: 'Mejiro',
+    // 出典: omoidelabel.bandcamp.com/album/sphere、indiegrab.jp/news/72940
+    bio: 'プログレッシブハウスやコンプレクストロを手がける。TEMPLIME「Sphere」（OMOIDE LABEL）にリミックスで参加。',
+    photo: 'orange',
     links: [
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/mejiro' },
       { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@mejir0_' },
@@ -19,8 +26,11 @@ export const artists: Artist[] = [
   {
     id: 'juicebeats',
     name: 'Juicebeats',
+    // 出典: soundcloud.com/juicebeats_56
+    bio: 'ヒップホップのトラックメイカー。ローファイやエモーショナルなビートを作る。momentでは写真も担当。',
+    photo: 'taxi',
     links: [
-      { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/juicebeats' },
+      { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/juicebeats_56' },
       { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@Juicebeats_56' },
       { icon: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/juicebeats_/' },
     ],
@@ -28,6 +38,9 @@ export const artists: Artist[] = [
   {
     id: 'roopepe',
     name: 'Roopepe',
+    // 出典: roopepe09.booth.pm、towanouta.com/nekoshokudo
+    bio: 'サークル「ねこしょくどう」を主宰し、バンドサウンドの東方アレンジを発表。アルバムに「アトリエにて」「猫に誘われて」など。',
+    photo: 'viaduct',
     links: [
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/roopepe' },
       { icon: 'youtube', label: 'YouTube（Nekoshokudo）', url: 'https://www.youtube.com/@Nekoshokudo09' },
@@ -37,6 +50,9 @@ export const artists: Artist[] = [
   {
     id: 'syappon',
     name: 'syappon',
+    // 出典: note.com/syappon、audiostock.jp/artists/48805
+    bio: 'フリーBGM作家、個人ゲーム開発者。エレクトロニカ、8ビット、オーケストラなどを幅広く手がけ、Audiostockで200曲以上を販売中。',
+    photo: 'scramble',
     links: [
       { icon: 'syappon', label: 'Website', url: 'https://syappon-music.com' },
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/syappon' },
