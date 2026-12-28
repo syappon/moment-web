@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// 公開先。独自ドメインにするときは、site を新しいドメイン、base を '/' に変える（README 参照）
-const site = process.env.SITE_URL ?? 'https://syappon.github.io';
-const base = process.env.BASE_PATH ?? '/moment-web/';
+// 公開先。ドメインを変えるときは README の手順を見る
+const site = process.env.SITE_URL ?? 'https://moment-sound.com';
+const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   site,
