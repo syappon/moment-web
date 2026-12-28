@@ -12,7 +12,7 @@ const { release } = Astro.props;
 ---
 
 <Base title={`${release.title} | moment`} description={release.description} jsonLd={[circle(), album(release)]}>
-  <Stage release={release} />
+  <Stage release={release} low />
   <Release release={release} full />
   <p class="note">For personal listening only.</p>
 </Base>

@@ -26,14 +26,15 @@ export interface Album {
 }
 
 // 新しい作品は先頭に足す。写真ページの上に作品名のタブが並び、押すとその作品の写真に替わる
+// 写真の1枚目は縦長にする。横長だと、スマホで上下に空きが出る。トップページには横長の写真だけが、この順で出る
 export const albums: Album[] = [
   {
     release: 'nightscape-ep',
     description:
       '渋谷や東京駅など、夜の都心を撮影した11枚。音楽サークルmomentの1作目「Nightscape EP」と同じ夜を写した写真集です。撮影はJuicebeats。',
     photos: [
-      { id: 'scramble', src: scramble, alt: '高い場所から見下ろした夜の渋谷スクランブル交差点と、ビルの大型ビジョン' },
       { id: 'meiji-dori', src: meijiDori, alt: 'ビルの谷間を車のライトが流れる、夜の渋谷の大通り' },
+      { id: 'scramble', src: scramble, alt: '高い場所から見下ろした夜の渋谷スクランブル交差点と、ビルの大型ビジョン' },
       { id: 'tower-records', src: towerRecords, alt: '暗い街並みに浮かぶタワーレコードの黄色い看板' },
       { id: 'zigzag', src: zigzag, alt: 'ビルの窓の奥で、階段のように折れ曲がって光る緑色の照明' },
       { id: 'orange', src: orange, alt: '下から見上げた、橙色に光るエスカレーターの底面と円を描く照明' },

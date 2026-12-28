@@ -3,7 +3,7 @@ import IconLinks from './IconLinks.astro';
 import SoundCloud from './SoundCloud.astro';
 import { artist } from '../data/artists';
 import type { Release } from '../data/releases';
-import { dots, path } from '../lib/url';
+import { clock, dots, path } from '../lib/url';
 
 interface Props {
   release: Release;
@@ -19,7 +19,7 @@ const links = [
 ];
 ---
 
-<section class="gap release" id="music">
+<section class:list={['gap release', { full }]} id="music">
   <div>
     <Heading class="big">{full ? r.title : <a href={path(`works/${r.slug}/`)}>{r.title}</a>}</Heading>
     <p class="when">{full ? <><time datetime={r.date}>{dots(r.date)}</time><br />{r.event}, {r.booth}</> : r.event}</p>
@@ -30,6 +30,7 @@ const links = [
     {r.tracks.map((t) => (
       <li>
         <a href={`https://www.youtube.com/watch?v=${r.youtubeId}&t=${t.start}s`} data-start={t.start} data-track target="_blank" rel="noopener">
+          <span class="time">{clock(t.start)}</span>
           <span class="name">{t.title}</span>
           <span class="by">{artist(t.artist).name}</span>
           <span class="genre">{t.genres.join(', ')}</span>
@@ -37,7 +38,7 @@ const links = [
       </li>
     ))}
   </ol>}
-  {full && <div class="wide"><SoundCloud url={r.soundcloudUrl} title={r.title} /></div>}
+  {full && <div class="listen"><SoundCloud url={r.soundcloudUrl} title={r.title} /></div>}
 </section>
 
 <style>
@@ -45,11 +46,17 @@ const links = [
   .big { margin-bottom: 14px; }
   .big a { transition: color 0.15s; }
   .when { margin-bottom: 10px; color: var(--dim); }
-  ol a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; align-items: baseline; padding-block: 7px; transition: color 0.15s; }
+  ol a { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding-block: 7px; transition: color 0.15s; }
   .name { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); letter-spacing: -0.015em; line-height: 1.3; }
-  .by, .genre { color: var(--dim); }
-  .genre { grid-column: 1 / -1; font-size: 0.875rem; }
+  .time, .by, .genre { color: var(--dim); }
+  .time { font-variant-numeric: tabular-nums; }
+  .genre { grid-column: 2 / -1; font-size: 0.875rem; }
   a[aria-current] .name { color: var(--neon); text-shadow: 0 0 16px #2fc4a8; }
   @media (hover: hover) { .big a:hover, ol a:hover .name { color: var(--neon); } }
-  @media (min-width: 860px) { .release { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
+  @media (min-width: 860px) {
+    .release { grid-template-columns: 1fr 1fr; }
+    /* 作品ページ: 左に作品名とプレイヤー、右に曲目 */
+    .full { grid-template-rows: auto 1fr; }
+    ol { grid-area: 1 / 2 / span 2; }
+  }
 </style>
