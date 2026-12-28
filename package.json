@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/zen-kaku-gothic-new": "^6.0.0",
     "astro": "^7.5.3",
     "sharp": "^0.35.6"
   },

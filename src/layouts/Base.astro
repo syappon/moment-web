@@ -13,9 +13,11 @@ interface Props {
   overlay?: boolean;
   /** 埋め込み用: ヘッダーとフッターを出さない */
   bare?: boolean;
+  /** 最後に紹介文を出す */
+  intro?: boolean;
   jsonLd?: object[];
 }
-const { title, description = site.description, noindex = false, overlay = false, bare = false, jsonLd = [] } = Astro.props;
+const { title, description = site.description, noindex = false, overlay = false, bare = false, intro = false, jsonLd = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
@@ -27,7 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#06090a" />
+    <meta name="theme-color" content="#050708" />
     <link rel="icon" href={path('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={path('apple-touch-icon.png')} />
     <link rel="sitemap" href={path('sitemap-index.xml')} />
@@ -53,6 +55,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <body>
     {!bare && <Header overlay={overlay} />}
     <main><slot /></main>
-    {!bare && <Footer />}
+    {!bare && <Footer intro={intro} />}
   </body>
 </html>

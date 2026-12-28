@@ -4,16 +4,14 @@ import NeonLogo from '../components/NeonLogo.astro';
 import { path } from '../lib/url';
 ---
 
-<Base title="ページが見つかりません | moment" description="お探しのページは見つかりませんでした。" noindex overlay>
-  <div class="wrap lost">
-    <div class="logo"><NeonLogo state="off" /></div>
-    <h1>ページが見つかりません</h1>
-    <p><a class="link" href={path()}>トップページへ戻る</a></p>
-  </div>
+<Base title="404 | moment" description="お探しのページは見つかりませんでした。" noindex overlay>
+  <a class="lost" href={path()}>
+    <NeonLogo state="off" />
+    <h1>404</h1>
+  </a>
 </Base>
 
 <style>
-  .lost { min-height: 76svh; display: grid; align-content: center; justify-items: center; gap: 16px; text-align: center; }
-  .logo { width: min(64vw, 520px); margin-bottom: 24px; }
-  h1 { font-size: 1.375rem; }
+  .lost { min-height: 80svh; display: grid; align-content: center; justify-content: center; grid-template-columns: min(64vw, 520px); gap: 28px; text-align: center; }
+  h1 { font-size: 1.25rem; font-weight: 400; letter-spacing: 0; }
 </style>

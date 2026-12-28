@@ -1,0 +1,20 @@
+---
+// ロゴだけのリンク。読み上げと、カーソルを置いたときのために名前を付ける
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+interface Props { links: { icon: IconName; label: string; url: string }[]; of?: string }
+const { links, of } = Astro.props;
+---
+
+<ul>
+  {links.map((l) => (
+    <li><a href={l.url} target="_blank" rel="noopener" title={l.label} aria-label={of ? `${of} ${l.label}` : l.label}><Icon name={l.icon} /></a></li>
+  ))}
+</ul>
+
+<style>
+  /* 押せる範囲は44px。見た目の左端は文字と揃える */
+  ul { display: flex; margin-left: -11px; }
+  a { display: grid; place-items: center; width: 44px; height: 44px; transition: color 0.15s; }
+  @media (hover: hover) { a:hover { color: var(--neon); } }
+</style>

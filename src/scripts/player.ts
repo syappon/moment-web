@@ -1,11 +1,9 @@
-// 動画と SoundCloud は、押されるまで読み込まない。
-// スクリプトが動かないときは、どちらも普通のリンクとして外部サイトが開く。
+// 動画は、押されるまで読み込まない。スクリプトが動かないときは、普通のリンクとして YouTube が開く。
 const ORIGIN = 'https://www.youtube-nocookie.com';
-const plain = (e: MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+const stage = document.querySelector<HTMLElement>('.stage[data-youtube]');
 
-for (const root of document.querySelectorAll<HTMLElement>('[data-youtube]')) {
-  const stage = root.querySelector<HTMLElement>('.stage')!;
-  const tracks = [...root.querySelectorAll<HTMLAnchorElement>('.tracks a')];
+if (stage) {
+  const tracks = [...document.querySelectorAll<HTMLAnchorElement>('a[data-track]')];
   const starts = tracks.map((a) => Number(a.dataset.start));
   let frame: HTMLIFrameElement | null = null;
   let ready = false;
@@ -26,14 +24,18 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-youtube]')) {
     }
     const next = document.createElement('iframe');
     const q = new URLSearchParams({ autoplay: '1', start: String(sec), enablejsapi: '1', playsinline: '1', rel: '0', origin: location.origin });
-    next.src = `${ORIGIN}/embed/${root.dataset.youtube}?${q}`;
-    next.title = `${root.dataset.title} クロスフェードデモ`;
+    next.src = `${ORIGIN}/embed/${stage.dataset.youtube}?${q}`;
+    next.title = stage.dataset.title ?? '';
     next.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     next.referrerPolicy = 'strict-origin-when-cross-origin';
     // 再生位置を知らせてもらうための合図
     next.addEventListener('load', () => send({ event: 'listening', id: 1 }));
+    // 1回目は動画を重ねる（トップの h1 を消さない）
+    if (frame) frame.replaceWith(next);
+    else stage.append(next);
     frame = next;
-    stage.replaceChildren(next);
+    stage.classList.add('playing');
+    next.focus({ preventScroll: true });
   };
 
   window.addEventListener('message', (e) => {
@@ -47,33 +49,12 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-youtube]')) {
     }
   });
 
-  for (const a of root.querySelectorAll<HTMLAnchorElement>('a[data-start]')) {
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-start]')) {
     a.addEventListener('click', (e) => {
-      if (!plain(e)) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       play(Number(a.dataset.start));
-      const r = stage.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'center' });
+      window.scrollTo({ top: stage.getBoundingClientRect().top + scrollY });
     });
   }
-
-  root.querySelector<HTMLAnchorElement>('[data-soundcloud]')?.addEventListener('click', (e) => {
-    const box = root.querySelector<HTMLElement>('.soundcloud')!;
-    // 2回目からは SoundCloud のページを開く
-    if (!plain(e) || !box.hidden) return;
-    e.preventDefault();
-    send({ event: 'command', func: 'pauseVideo', args: [] });
-    const link = e.currentTarget as HTMLAnchorElement;
-    const sc = document.createElement('iframe');
-    const q = new URLSearchParams({ url: link.href, color: '#1f8f7c', auto_play: 'true', show_comments: 'false', show_reposts: 'false', visual: 'false' });
-    sc.src = `https://w.soundcloud.com/player/?${q}`;
-    sc.title = `${root.dataset.title}（SoundCloud）`;
-    sc.allow = 'autoplay';
-    sc.width = '100%';
-    sc.height = '390';
-    box.append(sc);
-    box.hidden = false;
-    link.textContent = 'SoundCloudのページを開く';
-    box.scrollIntoView({ block: 'center' });
-  });
 }

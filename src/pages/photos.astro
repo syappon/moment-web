@@ -26,16 +26,6 @@ const gallery = { '@type': 'ImageGallery', name: 'momentの写真集', url: abso
   description={`渋谷や東京駅など、夜の都心を撮影した${photos.length}枚。音楽サークルmomentの1作目「Nightscape EP」と同じ夜を写した写真集です。撮影は${photoCredit}。`}
   jsonLd={[circle(), gallery]}
 >
-  <div class="wrap">
-    <div class="head">
-      <h1>写真集</h1>
-      <p class="dim">撮影 {photoCredit}</p>
-    </div>
-    <PhotoGrid rows={photoRows} eager />
-  </div>
+  <h1 class="sr">Photos</h1>
+  <PhotoGrid rows={photoRows} eager />
 </Base>
-
-<style>
-  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: clamp(24px, 4vw, 56px) 24px; }
-  h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem); }
-</style>

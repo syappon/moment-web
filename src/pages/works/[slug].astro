@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Stage from '../../components/Stage.astro';
 import Release from '../../components/Release.astro';
 import { releases } from '../../data/releases';
 import { album, circle } from '../../lib/jsonld';
-import { path } from '../../lib/url';
 
 export function getStaticPaths() {
   return releases.map((release) => ({ params: { slug: release.slug }, props: { release } }));
@@ -12,10 +12,12 @@ const { release } = Astro.props;
 ---
 
 <Base title={`${release.title} | moment`} description={release.description} jsonLd={[circle(), album(release)]}>
-  <Release release={release} heading="h1" />
-  <p class="wrap more"><a class="link" href={path('photos/')}>写真集を見る</a></p>
+  <Stage release={release} />
+  <Release release={release} full />
+  <p class="note">For personal listening only.</p>
 </Base>
 
 <style>
-  .more { padding-top: 48px; }
+  .note { margin-top: -32px; }
+  .note { padding-inline: var(--edge); color: var(--dim); }
 </style>

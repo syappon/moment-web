@@ -15,10 +15,11 @@
 | 写真と並び順 | `src/data/photos.ts`（画像は `src/assets/photos/`） |
 | Googleフォームの URL、サイトの説明 | `src/data/site.ts` |
 
-- BOOTH の URL（`boothUrl`）が空の間は「準備中」と表示されます。
-- Googleフォームの URL（`contactFormUrl`）が空の間は、問い合わせの欄とメニューが出ません。
+- BOOTH の URL（`boothUrl`）を入れるとカートのアイコンが、Googleフォームの URL（`contactFormUrl`）を入れるとメールのアイコンが出ます。空の間は何も出ません。
 - 新しい作品は `releases.ts` の先頭に足します。トップページには先頭の作品が出て、作品ページは自動でできます。
-- トップの「momentについて」の文章だけは `src/pages/index.astro` にあります。
+- 画面の文字は英語とロゴが基本です。日本語は紹介文（`site.ts` の `intro`）だけにしています。
+- SNS のロゴは `src/lib/icons.ts` にあります。
+- 書体は Helvetica Neue です。入っていない端末では、同梱の TeX Gyre Heros（Helvetica 系）で表示します。
 - 人の顔や車のナンバーが読める写真は、ぼかしてから入れてください。
 
 ## 手元で動かす

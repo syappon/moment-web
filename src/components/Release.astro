@@ -1,126 +1,52 @@
 ---
-import { Image } from 'astro:assets';
-import poster from '../assets/xfd-poster.webp';
+import IconLinks from './IconLinks.astro';
 import { artist } from '../data/artists';
 import type { Release } from '../data/releases';
-import { clock, dateJa } from '../lib/url';
+import { dots, path } from '../lib/url';
 
 interface Props {
   release: Release;
-  /** 見出しの段階。作品ページでは h1 */
-  heading?: 'h1' | 'h2';
-  titleHref?: string;
+  /** 作品ページ: 日付、イベント、ジャンルも出す */
+  full?: boolean;
 }
-const { release: r, heading: Heading = 'h2', titleHref } = Astro.props;
-const watch = (start: number) => `https://www.youtube.com/watch?v=${r.youtubeId}${start ? `&t=${start}s` : ''}`;
+const { release: r, full = false } = Astro.props;
+const Heading = full ? 'h1' : 'h2';
+const links = [
+  { icon: 'soundcloud' as const, label: 'SoundCloud', url: r.soundcloudUrl },
+  { icon: 'youtube' as const, label: 'YouTube', url: `https://www.youtube.com/watch?v=${r.youtubeId}` },
+  ...(r.boothUrl ? [{ icon: 'cart' as const, label: 'BOOTH', url: r.boothUrl }] : []),
+];
 ---
 
-<section class="wrap release" id="works" data-youtube={r.youtubeId} data-title={r.title}>
-  <div class="head">
-    <Heading class="title">{titleHref ? <a href={titleHref}>{r.title}</a> : r.title}</Heading>
-    <p>{r.summary}</p>
+<section class="gap release" id="music">
+  <div>
+    <Heading class="big">{full ? r.title : <a href={path(`works/${r.slug}/`)}>{r.title}</a>}</Heading>
+    {full && <p class="when"><time datetime={r.date}>{dots(r.date)}</time><br />{r.event}, {r.booth}</p>}
+    <IconLinks links={links} of={r.title} />
   </div>
-
-  <div class="stage">
-    <a class="poster" href={watch(0)} data-start="0" target="_blank" rel="noopener">
-      <Image src={poster} alt="" widths={[640, 1196]} sizes="(min-width: 960px) 60vw, 100vw" loading="lazy" />
-      <span class="play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" /></svg>
-        クロスフェードデモを再生
-      </span>
-    </a>
-  </div>
-
-  <div class="side">
-    <ol class="tracks">
-      {r.tracks.map((t, i) => (
-        <li>
-          <a href={watch(t.start)} data-start={t.start} target="_blank" rel="noopener">
-            <span class="no num">{i + 1}</span>
-            <span class="name">{t.title}</span>
-            <span class="by">{artist(t.artist).name}</span>
-            <span class="genre">{t.genres.join(', ')}</span>
-            <span class="time num">{clock(t.start)}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-
-    <div class="actions">
-      <a class="btn" href={r.soundcloudUrl} data-soundcloud target="_blank" rel="noopener">SoundCloudで聴く</a>
-      {r.boothUrl
-        ? <a class="btn" href={r.boothUrl} target="_blank" rel="noopener">BOOTHで購入する</a>
-        : <p class="dim pending">通販（BOOTH）は準備中です</p>}
-    </div>
-    {r.boothUrl && <p class="dim note">BOOTHでは、購入時に金額を上乗せしてサークルを応援できます。</p>}
-  </div>
-
-  <div class="soundcloud" hidden></div>
-
-  <dl class="facts">
-    <div><dt>発表</dt><dd><time datetime={r.date}>{dateJa(r.date)}</time>　<span class="nowrap">{r.event}（{r.booth}）</span></dd></div>
-    <div><dt>ジャンル</dt><dd>{r.genres.join(', ')}</dd></div>
-    <div><dt>利用について</dt><dd>フリーBGMではありません。個人で聴いてお楽しみください。</dd></div>
-  </dl>
+  <ol>
+    {r.tracks.map((t) => (
+      <li>
+        <a href={`https://www.youtube.com/watch?v=${r.youtubeId}&t=${t.start}s`} data-start={t.start} data-track target="_blank" rel="noopener">
+          <span class="name">{t.title}</span>
+          <span class="by">{artist(t.artist).name}</span>
+          {full && <span class="genre">{t.genres.join(', ')}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
 </section>
 
 <style>
-  .release { display: grid; gap: var(--col-gap); padding-top: clamp(56px, 7vw, 104px); }
-  .head { display: grid; gap: 14px; }
-  .title { font-size: clamp(2.5rem, 1.6rem + 4.2vw, 5rem); line-height: 1.1; letter-spacing: -0.02em; }
-  .title a { text-decoration: none; transition: color 0.15s; }
-
-  .stage { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
-  .stage :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .poster { position: absolute; inset: 0; text-decoration: none; }
-  .poster :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-  .play {
-    position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 10px;
-    padding: 12px 20px 12px 16px; background: var(--night); line-height: 1.4; transition: color 0.15s;
-  }
-  .play svg { width: 20px; fill: currentColor; }
-
-  .tracks { border-top: 1px solid var(--rule); }
-  .tracks li { border-bottom: 1px solid var(--rule); }
-  .tracks a {
-    display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline;
-    padding-block: 13px; line-height: 1.5; text-decoration: none; transition: color 0.15s;
-  }
-  .name { font-weight: 700; font-size: 1.125rem; }
-  .by { grid-column: 2; grid-row: 2; font-size: 0.9375rem; }
-  .genre { grid-column: 3; grid-row: 2; text-align: right; }
-  .time { grid-column: 3; grid-row: 1; text-align: right; }
-  .no, .genre, .time { color: var(--dim); font-size: 0.875rem; }
-  .tracks a[aria-current] .name { color: var(--neon); text-shadow: 0 0 14px rgb(47 196 168 / 0.85); }
-  .tracks a[aria-current] .no { color: var(--neon); }
-
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
-  .btn { padding: 11px 22px; border: 1px solid var(--text); text-decoration: none; line-height: 1.5; transition: color 0.15s, border-color 0.15s; }
-  .pending, .note { font-size: 0.9375rem; }
-  .note { margin-top: 12px; }
-
-  .facts { display: grid; gap: 6px; font-size: 0.9375rem; }
-  .facts div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); }
-  .facts dt { color: var(--dim); }
-
-  @media (hover: hover) {
-    .title a:hover, .tracks a:hover .name, .poster:hover .play { color: var(--neon); }
-    .btn:hover { color: var(--neon); border-color: var(--neon); }
-  }
-  @media (min-width: 960px) {
-    .release { grid-template-columns: var(--cols); }
-    .head { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: var(--col-gap); align-items: end; }
-    .soundcloud, .facts { grid-column: 1 / -1; }
-    .facts { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 32px; }
-    .facts div { display: block; }
-  }
-  @media (max-width: 480px) {
-    .facts div { grid-template-columns: 7em minmax(0, 1fr); }
-    .play { padding: 8px 14px 8px 12px; font-size: 0.875rem; }
-    .poster :global(img) { object-position: 50% 62%; }
-  }
+  .release { display: grid; gap: 36px clamp(32px, 6vw, 96px); padding-top: clamp(28px, 3vw, 40px); }
+  .big { margin-bottom: 14px; }
+  .big a { transition: color 0.15s; }
+  .when { margin-bottom: 10px; color: var(--dim); }
+  ol a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; align-items: baseline; padding-block: 7px; transition: color 0.15s; }
+  .name { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); letter-spacing: -0.015em; line-height: 1.3; }
+  .by, .genre { color: var(--dim); }
+  .genre { grid-column: 1 / -1; font-size: 0.875rem; }
+  a[aria-current] .name { color: var(--neon); text-shadow: 0 0 16px #2fc4a8; }
+  @media (hover: hover) { .big a:hover, ol a:hover .name { color: var(--neon); } }
+  @media (min-width: 860px) { .release { grid-template-columns: 1fr 1fr; } }
 </style>
-
-<script>
-  import '../scripts/player';
-</script>
