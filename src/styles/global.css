@@ -35,6 +35,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .page { --edge: 0px; }
   .page > * { width: min(100% - 80px, 1040px); margin-inline: auto; }
 }
+/* 余白がある広い画面では、両脇に夜景の光をにじませる。glow.webp は tokyo-station.jpg を縮めてぼかしたもの */
+@media (min-width: 1160px) {
+  .page::before {
+    content: ''; position: fixed; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, transparent, var(--night) calc(50% - 540px), var(--night) calc(50% + 540px), transparent),
+      linear-gradient(#05070838, #05070838),
+      url('../assets/glow.webp') 50% 60% / cover;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
