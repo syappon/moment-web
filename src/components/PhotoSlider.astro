@@ -1,0 +1,92 @@
+---
+// 横に送って見る写真。指やトラックパッドで横に動かすか、矢印で送る。押すと全画面になる
+import { Image, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Photo } from '../data/photos';
+
+interface Props {
+  photos: Photo[];
+  label: string;
+  /** 最初の写真をすぐ読み込む（写真ページ用） */
+  eager?: boolean;
+}
+const { photos, label, eager = false } = Astro.props;
+const slides = await Promise.all(
+  photos.map(async (p) => ({
+    ...p,
+    ratio: p.src.width / p.src.height,
+    large: await getImage({ src: p.src, width: Math.min(2000, p.src.width), format: 'webp', quality: 86 }),
+  })),
+);
+---
+
+<div class="slider" data-slider role="group" aria-label={label}>
+  <ul class="track">
+    {slides.map((p, i) => (
+      <li style={`--ratio:${p.ratio.toFixed(4)}`}>
+        <a href={p.large.src} draggable="false">
+          <Image
+            src={p.src}
+            alt={p.alt}
+            widths={[480, 800, 1200, 1600, 2000].filter((w) => w <= p.src.width)}
+            sizes={`(min-width: 860px) ${Math.round(Math.min(870, 580 * p.ratio))}px, ${Math.round(Math.min(84, 108 * p.ratio))}vw`}
+            quality={80}
+            loading={eager && i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={eager && i === 0 ? 'high' : undefined}
+            draggable="false"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="bar">
+    <p class="count">1 / {slides.length}</p>
+    <div class="ctrl">
+      <button type="button" data-act="prev" aria-label="前の写真" disabled><Icon name="back" /></button>
+      <button type="button" data-act="next" aria-label="次の写真"><Icon name="arrow" /></button>
+    </div>
+  </div>
+  <dialog class="viewer" aria-label="写真の拡大表示">
+    <img alt="" />
+    <div class="bar">
+      <p class="count"></p>
+      <div class="ctrl">
+        <button type="button" data-act="prev" aria-label="前の写真"><Icon name="back" /></button>
+        <button type="button" data-act="next" aria-label="次の写真"><Icon name="arrow" /></button>
+        <button type="button" data-act="close" aria-label="閉じる"><Icon name="close" /></button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .track { position: relative; display: flex; align-items: center; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); padding-inline: var(--edge); scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:global(.drag) { scroll-snap-type: none; cursor: grabbing; }
+  li { flex: none; width: min(84vw, 108vw * var(--ratio)); aspect-ratio: var(--ratio); scroll-snap-align: start; background: #0c1212; }
+  li a { display: block; height: 100%; }
+  li a:focus-visible { outline-offset: -2px; }
+  li :global(img) { width: 100%; height: 100%; object-fit: cover; user-select: none; }
+  @media (min-width: 860px) {
+    .track { cursor: grab; }
+    li a { cursor: inherit; }
+    li { width: min(84%, min(64svh, 580px, (100vw - 80px) * 0.56) * var(--ratio)); }
+  }
+
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px var(--edge); }
+  .count { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .ctrl { display: flex; margin-right: -11px; }
+  .ctrl button { display: grid; place-items: center; width: 44px; height: 44px; transition: color 0.15s; }
+  .ctrl button:disabled { color: #3a4442; cursor: default; }
+  @media (hover: hover) { .ctrl button:enabled:hover { color: var(--neon); } }
+
+  .viewer { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--night); color: var(--text); }
+  .viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .viewer::backdrop { background: var(--night); }
+  .viewer img { width: 100%; height: 100%; object-fit: contain; touch-action: pan-y pinch-zoom; user-select: none; }
+  .viewer .bar { padding: 6px 20px max(6px, env(safe-area-inset-bottom)); }
+</style>
+
+<script>
+  import '../scripts/slider';
+</script>

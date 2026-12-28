@@ -1,0 +1,17 @@
+---
+// サークルの紹介
+import NeonLogo from './NeonLogo.astro';
+import { site } from '../data/site';
+---
+
+<section aria-label="moment">
+  <div class="logo"><NeonLogo state="flat" /></div>
+  <p>{site.intro.map((s) => <>{s}<wbr /></>)}</p>
+</section>
+
+<style>
+  section { display: grid; gap: 14px 40px; align-items: center; padding: clamp(28px, 4vw, 44px) var(--edge); border-bottom: 1px solid #1c2322; }
+  .logo { width: 132px; margin-left: -4px; }
+  p { line-height: 1.9; word-break: keep-all; }
+  @media (min-width: 860px) { section { grid-template-columns: 1fr 1fr; } .logo { width: 160px; } }
+</style>

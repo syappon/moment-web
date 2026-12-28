@@ -13,11 +13,9 @@ interface Props {
   overlay?: boolean;
   /** 埋め込み用: ヘッダーとフッターを出さない */
   bare?: boolean;
-  /** 最後に紹介文を出す */
-  intro?: boolean;
   jsonLd?: object[];
 }
-const { title, description = site.description, noindex = false, overlay = false, bare = false, intro = false, jsonLd = [] } = Astro.props;
+const { title, description = site.description, noindex = false, overlay = false, bare = false, jsonLd = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
@@ -52,9 +50,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       />
     )}
   </head>
-  <body>
+  <body class:list={{ page: !bare }}>
     {!bare && <Header overlay={overlay} />}
     <main><slot /></main>
-    {!bare && <Footer intro={intro} />}
+    {!bare && <Footer />}
   </body>
 </html>

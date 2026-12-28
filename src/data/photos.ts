@@ -19,30 +19,32 @@ export interface Photo {
 
 export const photoCredit = 'Juicebeats';
 
-// 1行に並べる写真ごとにまとめる。同じ行の写真は高さが揃う
-export const photoRows: Photo[][] = [
-  [{ id: 'scramble', src: scramble, alt: '高い場所から見下ろした夜の渋谷スクランブル交差点と、ビルの大型ビジョン' }],
-  [
-    { id: 'meiji-dori', src: meijiDori, alt: 'ビルの谷間を車のライトが流れる、夜の渋谷の大通り' },
-    { id: 'tower-records', src: towerRecords, alt: '暗い街並みに浮かぶタワーレコードの黄色い看板' },
-  ],
-  [
-    { id: 'zigzag', src: zigzag, alt: 'ビルの窓の奥で、階段のように折れ曲がって光る緑色の照明' },
-    { id: 'orange', src: orange, alt: '下から見上げた、橙色に光るエスカレーターの底面と円を描く照明' },
-  ],
-  [
-    { id: 'escalator', src: escalator, alt: 'ガラスの向こうを斜めに横切る、手すりの光る黄色いエスカレーター' },
-    { id: 'atrium', src: atrium, alt: '鏡張りの天井に映り込むエスカレーターと柱の灯り' },
-  ],
-  [{ id: 'shibuya-east', src: shibuyaEast, alt: '白く光る街頭ビジョンに照らされた、夜の渋谷駅前の交差点' }],
-  [
-    { id: 'tokyo-station', src: tokyoStation, alt: '雨に濡れた広場に灯りが映る、夜の東京駅前' },
-    { id: 'taxi', src: taxi, alt: '夜の交差点を曲がるタクシーと、粒のような灯りをまとった歩道橋' },
-  ],
-  [{ id: 'viaduct', src: viaduct, alt: '蛍光灯に照らされた、高架の鉄骨が奥まで続く夜の風景' }],
+export interface Album {
+  release: string; // releases.ts の slug
+  description: string; // 検索結果に出る説明
+  photos: Photo[];
+}
+
+// 新しい作品は先頭に足す。写真ページの上に作品名のタブが並び、押すとその作品の写真に替わる
+export const albums: Album[] = [
+  {
+    release: 'nightscape-ep',
+    description:
+      '渋谷や東京駅など、夜の都心を撮影した11枚。音楽サークルmomentの1作目「Nightscape EP」と同じ夜を写した写真集です。撮影はJuicebeats。',
+    photos: [
+      { id: 'scramble', src: scramble, alt: '高い場所から見下ろした夜の渋谷スクランブル交差点と、ビルの大型ビジョン' },
+      { id: 'meiji-dori', src: meijiDori, alt: 'ビルの谷間を車のライトが流れる、夜の渋谷の大通り' },
+      { id: 'tower-records', src: towerRecords, alt: '暗い街並みに浮かぶタワーレコードの黄色い看板' },
+      { id: 'zigzag', src: zigzag, alt: 'ビルの窓の奥で、階段のように折れ曲がって光る緑色の照明' },
+      { id: 'orange', src: orange, alt: '下から見上げた、橙色に光るエスカレーターの底面と円を描く照明' },
+      { id: 'escalator', src: escalator, alt: 'ガラスの向こうを斜めに横切る、手すりの光る黄色いエスカレーター' },
+      { id: 'atrium', src: atrium, alt: '鏡張りの天井に映り込むエスカレーターと柱の灯り' },
+      { id: 'shibuya-east', src: shibuyaEast, alt: '白く光る街頭ビジョンに照らされた、夜の渋谷駅前の交差点' },
+      { id: 'tokyo-station', src: tokyoStation, alt: '雨に濡れた広場に灯りが映る、夜の東京駅前' },
+      { id: 'taxi', src: taxi, alt: '夜の交差点を曲がるタクシーと、粒のような灯りをまとった歩道橋' },
+      { id: 'viaduct', src: viaduct, alt: '蛍光灯に照らされた、高架の鉄骨が奥まで続く夜の風景' },
+    ],
+  },
 ];
 
-export const photos = photoRows.flat();
-
-// トップページに出す写真
-export const featured = ['meiji-dori', 'tower-records', 'atrium'].map((id) => photos.find((p) => p.id === id)!);
+export const photos = albums.flatMap((a) => a.photos);

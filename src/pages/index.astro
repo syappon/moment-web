@@ -1,29 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import About from '../components/About.astro';
 import Stage from '../components/Stage.astro';
 import Release from '../components/Release.astro';
-import PhotoGrid from '../components/PhotoGrid.astro';
+import PhotoSlider from '../components/PhotoSlider.astro';
 import Artists from '../components/Artists.astro';
-import Icon from '../components/Icon.astro';
-import { featured } from '../data/photos';
+import { albums } from '../data/photos';
 import { releases } from '../data/releases';
 import { album, circle, website } from '../lib/jsonld';
-import { path } from '../lib/url';
 
 const latest = releases[0];
 ---
 
-<Base title="moment | 音楽サークル" overlay intro jsonLd={[website(), circle(), album(latest)]}>
+<Base title="moment | 音楽サークル" overlay jsonLd={[website(), circle(), album(latest)]}>
   <Stage release={latest} heading />
+  <About />
   <Release release={latest} />
-  <section aria-label="Photos">
-    <PhotoGrid rows={[featured]} compact />
-    <a class="more" href={path('photos/')}><span>Photos</span><Icon name="arrow" /></a>
-  </section>
+  <PhotoSlider photos={albums[0].photos} label="Photos" />
   <Artists />
 </Base>
-
-<style>
-  .more { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px var(--edge); transition: color 0.15s; }
-  @media (hover: hover) { .more:hover { color: var(--neon); } }
-</style>

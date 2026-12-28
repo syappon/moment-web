@@ -5,25 +5,29 @@ const { overlay = false } = Astro.props;
 const nav = [
   { label: 'Music', href: path('#music') },
   { label: 'Photos', href: path('photos/') },
-  { label: 'Artists', href: path('#artists') },
+  { label: 'Artists', href: path('artists/') },
 ];
 ---
 
 <header class:list={{ overlay }}>
   {!overlay && <a class="home" href={path()}><NeonLogo state="flat" /></a>}
   <nav aria-label="メニュー">
-    {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname === n.href ? 'page' : undefined}>{n.label}</a>)}
+    {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname === n.href ? 'page' : Astro.url.pathname.startsWith(n.href) ? 'true' : undefined}>{n.label}</a>)}
   </nav>
 </header>
 
 <style>
   header { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--edge); }
-  .overlay { position: absolute; inset: 0 0 auto; z-index: 2; justify-content: flex-end; transition: opacity 0.3s, visibility 0.3s; }
-  :global(body:has(.stage.playing)) .overlay { opacity: 0; visibility: hidden; }
   .home { width: 104px; margin-left: -3px; }
   nav { display: flex; gap: 24px; }
   a { transition: color 0.15s; }
   nav a { padding-block: 10px; }
   a[aria-current] { color: var(--neon); }
+  .overlay { justify-content: flex-end; }
+  /* スマホのトップでは写真に重ね、動画が始まったら隠す */
+  @media (max-width: 859px) {
+    .overlay { position: absolute; inset: 0 0 auto; z-index: 2; transition: opacity 0.3s, visibility 0.3s; }
+    :global(body:has(.stage.playing)) .overlay { opacity: 0; visibility: hidden; }
+  }
   @media (hover: hover) { a:hover { color: var(--neon); } }
 </style>

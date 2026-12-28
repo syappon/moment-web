@@ -2,17 +2,14 @@
 import IconLinks from './IconLinks.astro';
 import { photoCredit } from '../data/photos';
 import { site } from '../data/site';
-const { intro = false } = Astro.props;
 ---
 
 <footer>
-  {intro && <p class="intro">{site.intro.map((s) => <>{s}<wbr /></>)}</p>}
   {site.contactFormUrl && <IconLinks links={[{ icon: 'mail', label: 'Contact', url: site.contactFormUrl }]} />}
   <p class="end"><span>© 2026 moment</span><span>Photo by {photoCredit}</span></p>
 </footer>
 
 <style>
   footer { display: grid; gap: 20px; padding: 40px var(--edge) 28px; }
-  .intro { line-height: 1.9; word-break: keep-all; }
   .end { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.8125rem; }
 </style>

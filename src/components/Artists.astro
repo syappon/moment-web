@@ -1,26 +1,72 @@
 ---
+// トップページの小さな紹介。数秒ごとに次の人へ替わる。下の線を押すと、その人で止まる
 import IconLinks from './IconLinks.astro';
 import Icon from './Icon.astro';
 import { artists } from '../data/artists';
 import { path } from '../lib/url';
 ---
 
-<section class="gap" id="artists" aria-label="Artists">
-  <ul class="list">
-    {artists.map((a) => (
-      <li>
-        <h2><a href={path(`artists/${a.id}/`)}>{a.name}<Icon name="arrow" size={16} /></a></h2>
-        <IconLinks links={a.links} of={a.name} />
-      </li>
+<section id="artists" aria-label="Artists" data-rotate>
+  <div class="cards">
+    {artists.map((a, i) => (
+      <article class:list={{ on: i === 0 }}>
+        <div>
+          <h2><a href={path(`artists/${a.id}/`)}>{a.name}<Icon name="arrow" size={18} /></a></h2>
+          <IconLinks links={a.links} of={a.name} />
+        </div>
+        <p>{a.short}</p>
+      </article>
     ))}
-  </ul>
+  </div>
+  <div class="dots">
+    {artists.map((a, i) => <button type="button" class:list={{ on: i === 0 }} aria-label={a.name} aria-pressed={i === 0 ? 'true' : 'false'}></button>)}
+  </div>
 </section>
 
 <style>
-  section { padding-bottom: clamp(40px, 5vw, 80px); }
-  .list { display: grid; gap: 36px 24px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-  h2 { font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); margin-bottom: 6px; }
-  h2 a { display: inline-flex; align-items: center; gap: 10px; transition: color 0.15s; }
+  section { padding: clamp(48px, 6vw, 80px) var(--edge) clamp(24px, 3vw, 40px); }
+  .cards { display: grid; gap: 36px; }
+  article { display: grid; gap: 10px 40px; }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); margin-bottom: 6px; }
+  h2 a { display: inline-flex; align-items: center; gap: 12px; transition: color 0.15s; }
   h2 :global(svg) { color: var(--dim); }
-  @media (hover: hover) { h2 a:hover, h2 a:hover :global(svg) { color: var(--neon); } }
+  p { line-height: 1.9; }
+  .dots { display: none; margin-top: 12px; gap: 8px; }
+  .dots button { position: relative; width: 44px; height: 44px; }
+  .dots button::before, .dots button::after { content: ''; position: absolute; inset: 21px 0 auto; height: 2px; background: #2b3332; }
+  .dots button::after { background: var(--neon); transform: scaleX(0); transform-origin: left; }
+  .dots .on::after { transform: none; }
+  /* ここから下は、スクリプトが動いたときだけ */
+  .ready .cards { gap: 0; }
+  .ready article { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.4s, visibility 0.4s; }
+  .ready article.on { opacity: 1; visibility: visible; }
+  .ready .dots { display: flex; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ready.auto .dots .on::after { animation: fill 6s linear; }
+    .ready.auto:is(:hover, :focus-within) .dots .on::after { animation-play-state: paused; }
+  }
+  @keyframes fill { from { transform: scaleX(0); } }
+  @media (hover: hover) { h2 a:hover, h2 a:hover :global(svg) { color: var(--neon); } .dots button:hover::before { background: var(--dim); } }
+  @media (min-width: 700px) { article { grid-template-columns: 1fr 1fr; } p { padding-top: 4px; } }
 </style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-rotate]');
+  if (root) {
+    const cards = [...root.querySelectorAll('article')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    let at = 0;
+    const show = (i: number) => {
+      at = i % cards.length;
+      cards.forEach((c, n) => c.classList.toggle('on', n === at));
+      dots.forEach((d, n) => {
+        d.classList.toggle('on', n === at);
+        d.setAttribute('aria-pressed', String(n === at));
+      });
+    };
+    // 線が端まで伸びたら次の人へ。カーソルを置いている間は、線ごと止まる
+    root.addEventListener('animationend', () => show(at + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => { root.classList.remove('auto'); show(i); }));
+    root.classList.add('ready', 'auto');
+  }
+</script>

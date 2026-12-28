@@ -1,12 +1,13 @@
 ---
 import IconLinks from './IconLinks.astro';
+import SoundCloud from './SoundCloud.astro';
 import { artist } from '../data/artists';
 import type { Release } from '../data/releases';
 import { dots, path } from '../lib/url';
 
 interface Props {
   release: Release;
-  /** 作品ページ: 日付、イベント、ジャンルも出す */
+  /** 作品ページ: 日付、イベント、曲目、ジャンルも出す */
   full?: boolean;
 }
 const { release: r, full = false } = Astro.props;
@@ -24,21 +25,23 @@ const links = [
     {full && <p class="when"><time datetime={r.date}>{dots(r.date)}</time><br />{r.event}, {r.booth}</p>}
     <IconLinks links={links} of={r.title} />
   </div>
-  <ol>
+  {!full && <SoundCloud url={r.soundcloudUrl} title={r.title} />}
+  {full && <ol>
     {r.tracks.map((t) => (
       <li>
         <a href={`https://www.youtube.com/watch?v=${r.youtubeId}&t=${t.start}s`} data-start={t.start} data-track target="_blank" rel="noopener">
           <span class="name">{t.title}</span>
           <span class="by">{artist(t.artist).name}</span>
-          {full && <span class="genre">{t.genres.join(', ')}</span>}
+          <span class="genre">{t.genres.join(', ')}</span>
         </a>
       </li>
     ))}
-  </ol>
+  </ol>}
+  {full && <div class="wide"><SoundCloud url={r.soundcloudUrl} title={r.title} /></div>}
 </section>
 
 <style>
-  .release { display: grid; gap: 36px clamp(32px, 6vw, 96px); padding-top: clamp(28px, 3vw, 40px); }
+  .release { display: grid; gap: 36px 40px; padding-top: clamp(28px, 3vw, 40px); }
   .big { margin-bottom: 14px; }
   .big a { transition: color 0.15s; }
   .when { margin-bottom: 10px; color: var(--dim); }
@@ -48,5 +51,5 @@ const links = [
   .genre { grid-column: 1 / -1; font-size: 0.875rem; }
   a[aria-current] .name { color: var(--neon); text-shadow: 0 0 16px #2fc4a8; }
   @media (hover: hover) { .big a:hover, ol a:hover .name { color: var(--neon); } }
-  @media (min-width: 860px) { .release { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 860px) { .release { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
 </style>

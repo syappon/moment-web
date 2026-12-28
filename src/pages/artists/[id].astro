@@ -1,21 +1,19 @@
 ---
-import { Image } from 'astro:assets';
+import ArtistView from '../../components/ArtistView.astro';
 import Base from '../../layouts/Base.astro';
-import IconLinks from '../../components/IconLinks.astro';
-import Players from '../../components/Players.astro';
 import { artists } from '../../data/artists';
-import { photos } from '../../data/photos';
 import { releases } from '../../data/releases';
 import { person } from '../../lib/jsonld';
-import { path } from '../../lib/url';
 
 export function getStaticPaths() {
   return artists.map((a) => ({ params: { id: a.id }, props: { a } }));
 }
 const { a } = Astro.props;
-const photo = photos.find((p) => p.id === a.photo)!;
-const tracks = releases.flatMap((r) => r.tracks.filter((t) => t.artist === a.id).map((t) => ({ ...t, release: r })));
-const works = [...new Set(tracks.map((t) => t.release))].map((r) => `「${r.title}」に${tracks.filter((t) => t.release === r).map((t) => `「${t.title}」`).join('')}で参加。`).join('');
+const works = releases
+  .map((r) => ({ title: r.title, songs: r.tracks.filter((t) => t.artist === a.id).map((t) => `「${t.title}」`).join('') }))
+  .filter((r) => r.songs)
+  .map((r) => `「${r.title}」に${r.songs}で参加。`)
+  .join('');
 ---
 
 <Base
@@ -23,32 +21,5 @@ const works = [...new Set(tracks.map((t) => t.release))].map((r) => `「${r.titl
   description={`${a.name}。${a.bio}音楽サークルmomentの${works}`}
   jsonLd={[{ '@type': 'ProfilePage', '@id': Astro.url.href + '#page', mainEntity: person(a.id) }]}
 >
-  <Image class="photo" src={photo.src} alt={photo.alt} widths={[640, 1000, 1333, 2000].filter((w) => w <= photo.src.width)} sizes="100vw" quality={80} loading="eager" fetchpriority="high" />
-  <section class="gap profile">
-    <div>
-      <h1 class="big">{a.name}</h1>
-      <IconLinks links={a.links} of={a.name} />
-    </div>
-    <div>
-      <p class="bio">{a.bio}</p>
-      <ul>
-        {tracks.map((t) => (
-          <li><a href={path(`works/${t.release.slug}/`)}><span class="name">{t.title}</span><span class="dim">{t.release.title}</span></a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-  <Players artist={a} />
+  <ArtistView artist={a} />
 </Base>
-
-<style>
-  .photo { width: 100%; height: min(62svh, 66vw); min-height: 260px; object-fit: cover; }
-  .profile { display: grid; gap: 32px clamp(32px, 6vw, 96px); padding-block: clamp(28px, 3vw, 40px) clamp(56px, 6vw, 88px); }
-  .big { margin-bottom: 14px; }
-  .bio { max-width: 34em; margin-bottom: 28px; line-height: 1.9; }
-  .profile li a { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-block: 7px; transition: color 0.15s; }
-  .name { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); letter-spacing: -0.015em; line-height: 1.3; }
-  .dim { color: var(--dim); }
-  @media (hover: hover) { .profile li a:hover .name { color: var(--neon); } }
-  @media (min-width: 860px) { .profile { grid-template-columns: 1fr 1fr; } }
-</style>

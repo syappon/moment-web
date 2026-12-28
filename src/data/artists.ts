@@ -5,6 +5,8 @@ export interface Artist {
   name: string;
   /** 紹介文。公開プロフィールなどで確かめた事実だけを書く（出典はコメントに残す） */
   bio: string;
+  /** トップページに出す、短い紹介 */
+  short: string;
   /** 個人ページの上に出す写真（photos.ts の id） */
   photo: string;
   /** YouTube のチャンネルID（UC から始まる）。個人ページのプレイヤーに使う */
@@ -18,6 +20,7 @@ export const artists: Artist[] = [
     name: 'Mejiro',
     // 出典: omoidelabel.bandcamp.com/album/sphere、indiegrab.jp/news/72940
     bio: 'プログレッシブハウスやコンプレクストロを手がける。TEMPLIME「Sphere」（OMOIDE LABEL）にリミックスで参加。',
+    short: 'プログレッシブハウス、コンプレクストロ。',
     photo: 'orange',
     channel: 'UCvT_nCd2wug9-Vts21h5TCQ',
     links: [
@@ -31,6 +34,7 @@ export const artists: Artist[] = [
     name: 'Juicebeats',
     // 出典: soundcloud.com/juicebeats_56
     bio: 'ヒップホップのトラックメイカー。ローファイやエモーショナルなビートを作る。momentでは写真も担当。',
+    short: 'ヒップホップのトラックメイカー。写真も担当。',
     photo: 'taxi',
     channel: 'UCviGZpl2fWJK-AG7DRfvW9w',
     links: [
@@ -44,6 +48,7 @@ export const artists: Artist[] = [
     name: 'Roopepe',
     // 出典: roopepe09.booth.pm、towanouta.com/nekoshokudo
     bio: 'サークル「ねこしょくどう」を主宰し、バンドサウンドの東方アレンジを発表。アルバムに「アトリエにて」「猫に誘われて」など。',
+    short: '「ねこしょくどう」主宰。バンドサウンドの東方アレンジ。',
     photo: 'viaduct',
     channel: 'UCzdsVlA0KWYV-OOmne_LNHQ',
     links: [
@@ -57,6 +62,7 @@ export const artists: Artist[] = [
     name: 'syappon',
     // 出典: note.com/syappon、audiostock.jp/artists/48805
     bio: 'フリーBGM作家、個人ゲーム開発者。エレクトロニカ、8ビット、オーケストラなどを幅広く手がけ、Audiostockで200曲以上を販売中。',
+    short: 'フリーBGM作家、個人ゲーム開発者。',
     photo: 'scramble',
     channel: 'UC2Hyl9bnGjpehW9VHOPjPgA',
     links: [

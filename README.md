@@ -12,12 +12,13 @@
 |---|---|
 | 作品、曲、BOOTH の URL | `src/data/releases.ts` |
 | メンバーの紹介文と SNS | `src/data/artists.ts` |
-| 写真と並び順 | `src/data/photos.ts`（画像は `src/assets/photos/`） |
+| 作品ごとの写真と並び順 | `src/data/photos.ts`（画像は `src/assets/photos/`） |
 | Googleフォームの URL、サイトの説明 | `src/data/site.ts` |
 
 - BOOTH の URL（`boothUrl`）を入れるとカートのアイコンが、Googleフォームの URL（`contactFormUrl`）を入れるとメールのアイコンが出ます。空の間は何も出ません。
+- 新しい作品の写真は `photos.ts` の `albums` の先頭に足します。写真ページに作品名のタブが増えます。
 - 新しい作品は `releases.ts` の先頭に足します。トップページには先頭の作品が出て、作品ページは自動でできます。
-- 画面の文字は英語とロゴが基本です。日本語はサークルの紹介文（`site.ts` の `intro`）と、個人ページの紹介文（`artists.ts` の `bio`）だけにしています。
+- 画面の文字は英語とロゴが基本です。日本語はサークルの紹介文（`site.ts` の `intro`）と、個人ページの紹介文（`artists.ts` の `bio`。トップの短い版は `short`）だけにしています。
 - `bio` には確かめられる事実だけを書き、出典をコメントに残します。
 - 個人ページの SoundCloud と YouTube は公式の埋め込みです。本人が投稿すると自動で新しくなります。YouTube は `artists.ts` の `channel`（チャンネルID）で決まります。
 - SNS のロゴは `src/lib/icons.ts` にあります。

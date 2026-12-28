@@ -1,0 +1,14 @@
+---
+import ArtistView from '../../components/ArtistView.astro';
+import Base from '../../layouts/Base.astro';
+import { artists } from '../../data/artists';
+import { circle } from '../../lib/jsonld';
+---
+
+<Base
+  title="Artists | moment"
+  description={`音楽サークルmomentのメンバー、${artists.map((a) => a.name).join('、')}の紹介。それぞれの活動、参加曲、SoundCloudやYouTubeの新着をまとめています。`}
+  jsonLd={[circle()]}
+>
+  <ArtistView artist={artists[0]} />
+</Base>

@@ -1,0 +1,21 @@
+---
+// 上に並ぶメニュー。押すと、下の #panel だけが入れ替わる（スクリプトが動かないときは普通のリンク）
+interface Props { label: string; items: { label: string; href: string; current: boolean }[] }
+const { label, items } = Astro.props;
+---
+
+<nav class="tabs" aria-label={label} data-tabs>
+  {items.map((t) => <a href={t.href} aria-current={t.current ? 'page' : undefined}>{t.label}</a>)}
+</nav>
+
+<style>
+  .tabs { display: flex; gap: clamp(20px, 3vw, 36px); overflow-x: auto; scrollbar-width: none; padding: 8px var(--edge) 20px; }
+  a { flex: none; padding-block: 8px; color: var(--dim); font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); font-weight: 700; letter-spacing: -0.02em; transition: color 0.15s; }
+  a:focus-visible { outline-offset: -2px; }
+  a[aria-current] { color: var(--text); box-shadow: inset 0 -2px var(--neon); }
+  @media (hover: hover) { a:hover { color: var(--neon); } }
+</style>
+
+<script>
+  import '../scripts/tabs';
+</script>

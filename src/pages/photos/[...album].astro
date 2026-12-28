@@ -1,0 +1,40 @@
+---
+// 最新の作品の写真は /photos/、それより前の作品は /photos/作品名/ に出る
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PhotoSlider from '../../components/PhotoSlider.astro';
+import Tabs from '../../components/Tabs.astro';
+import { albums, photoCredit } from '../../data/photos';
+import { releases } from '../../data/releases';
+import { circle } from '../../lib/jsonld';
+import { absolute, path } from '../../lib/url';
+
+export function getStaticPaths() {
+  return albums.map((album, i) => ({ params: { album: i === 0 ? undefined : album.release }, props: { album } }));
+}
+const { album } = Astro.props;
+const title = (slug: string) => releases.find((r) => r.slug === slug)!.title;
+const url = (i: number) => (i === 0 ? 'photos/' : `photos/${albums[i].release}/`);
+
+const images = await Promise.all(
+  album.photos.map(async (p) => {
+    const large = await getImage({ src: p.src, width: Math.min(2000, p.src.width), format: 'webp', quality: 86 });
+    return {
+      '@type': 'ImageObject',
+      contentUrl: new URL(large.src, Astro.site).href,
+      description: p.alt,
+      creditText: photoCredit,
+      creator: { '@type': 'Person', name: photoCredit },
+    };
+  }),
+);
+const gallery = { '@type': 'ImageGallery', name: `${title(album.release)} の写真集`, url: absolute(url(albums.indexOf(album))), image: images };
+---
+
+<Base title={`写真集 ${title(album.release)} | moment`} description={album.description} jsonLd={[circle(), gallery]}>
+  <Tabs label="Photos" items={albums.map((a, i) => ({ label: title(a.release), href: path(url(i)), current: a === album }))} />
+  <div id="panel">
+    <h1 class="sr">{title(album.release)} Photos</h1>
+    <PhotoSlider photos={album.photos} label={`${title(album.release)} Photos`} eager />
+  </div>
+</Base>

@@ -27,9 +27,14 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
 
-.big { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem); }
-.gap { padding: clamp(72px, 10vw, 160px) var(--edge); }
+.big { font-size: clamp(2.25rem, 1.7rem + 2vw, 3.25rem); }
+.gap { padding: clamp(64px, 7vw, 96px) var(--edge); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* PC では中央の幅 1040px に収める。スマホは画面の端まで使う */
+@media (min-width: 860px) {
+  .page { --edge: 0px; }
+  .page > * { width: min(100% - 80px, 1040px); margin-inline: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
