@@ -55,6 +55,7 @@ export const artists: Artist[] = [
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/roopepe' },
       { icon: 'youtube', label: 'YouTube（Nekoshokudo）', url: 'https://www.youtube.com/@Nekoshokudo09' },
       { icon: 'x', label: 'X', url: 'https://x.com/roopepe09' },
+      { icon: 'cart', label: 'BOOTH', url: 'https://roopepe09.booth.pm/' },
     ],
   },
   {
