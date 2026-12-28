@@ -4,9 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # YouTube の新着を載せるため、毎日 5:23（日本時間）に作り直す
-  schedule:
-    - cron: '23 20 * * *'
 
 permissions:
   contents: read

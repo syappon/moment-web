@@ -7,7 +7,7 @@ export interface Artist {
   bio: string;
   /** 個人ページの上に出す写真（photos.ts の id） */
   photo: string;
-  /** YouTube のチャンネルID（UC から始まる）。新着の表示に使う */
+  /** YouTube のチャンネルID（UC から始まる）。個人ページのプレイヤーに使う */
   channel?: string;
   links: { icon: IconName; label: string; url: string }[];
 }

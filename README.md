@@ -19,9 +19,7 @@
 - 新しい作品は `releases.ts` の先頭に足します。トップページには先頭の作品が出て、作品ページは自動でできます。
 - 画面の文字は英語とロゴが基本です。日本語はサークルの紹介文（`site.ts` の `intro`）と、個人ページの紹介文（`artists.ts` の `bio`）だけにしています。
 - `bio` には確かめられる事実だけを書き、出典をコメントに残します。
-- 個人ページの SoundCloud は埋め込みなので、本人が曲を上げると自動で並びます。
-- 個人ページの YouTube の新着3本（ショートは除く）は、毎日の自動公開で新しくなります。`artists.ts` の `channel` を消すと出なくなります。
-- リポジトリに60日間動きがないと、GitHub が毎日の自動公開を止めます。Actions の「Deploy to GitHub Pages」から再開できます。
+- 個人ページの SoundCloud と YouTube は公式の埋め込みです。本人が投稿すると自動で新しくなります。YouTube は `artists.ts` の `channel`（チャンネルID）で決まります。
 - SNS のロゴは `src/lib/icons.ts` にあります。
 - 書体は Helvetica Neue です。入っていない端末では、同梱の TeX Gyre Heros（Helvetica 系）で表示します。
 - 人の顔や車のナンバーが読める写真は、ぼかしてから入れてください。

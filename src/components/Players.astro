@@ -1,0 +1,24 @@
+---
+// SoundCloud と YouTube の公式プレイヤー。本人が投稿すれば、サイトを直さなくても新しくなる
+import type { Artist } from '../data/artists';
+interface Props { artist: Artist }
+const { artist: a } = Astro.props;
+const soundcloud = a.links.find((l) => l.icon === 'soundcloud')?.url;
+const sc = soundcloud && `https://w.soundcloud.com/player/?${new URLSearchParams({ url: soundcloud, color: '#1f8f7c', visual: 'false', show_artwork: 'false', hide_related: 'true', show_comments: 'false', show_reposts: 'false', show_teaser: 'false' })}`;
+// 投稿した動画の再生リスト（新しい順、ショートは除く）。ID はチャンネルIDの頭の UC を UULF に変えたもの
+const yt = a.channel && `https://www.youtube-nocookie.com/embed/videoseries?list=${a.channel.replace(/^UC/, 'UULF')}`;
+---
+
+<section>
+  {sc && <iframe class="sc" src={sc} title={`${a.name} SoundCloud`} loading="lazy" allow="autoplay; encrypted-media"></iframe>}
+  {yt && <iframe src={yt} title={`${a.name} YouTube`} loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>}
+</section>
+
+<style>
+  section { display: grid; gap: 16px; padding: 0 var(--edge) clamp(56px, 6vw, 96px); }
+  iframe { width: 100%; aspect-ratio: 16 / 9; min-height: 300px; background: #0d1111; }
+  iframe:not(.sc) { min-height: 0; }
+  /* SoundCloud には暗い配色が無いので、明暗を反転して夜の画面に合わせる */
+  .sc { height: 100%; min-height: 380px; aspect-ratio: auto; background: #f7f7f7; filter: invert(0.96) hue-rotate(180deg); }
+  @media (min-width: 860px) { section { grid-auto-columns: 1fr; grid-auto-flow: column; } }
+</style>
