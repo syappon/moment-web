@@ -5,14 +5,14 @@ const { overlay = false } = Astro.props;
 const nav = [
   { label: 'Music', href: path('#music') },
   { label: 'Photos', href: path('photos/') },
-  { label: 'Artists', href: path('artists/') },
+  { label: 'Bio', href: path('bio/'), under: path('artists/') }, // 個人ページも Bio の中として扱う
 ];
 ---
 
 <header class:list={{ overlay }}>
   {!overlay && <a class="home" href={path()}><NeonLogo state="flat" /></a>}
   <nav aria-label="メニュー">
-    {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname === n.href ? 'page' : Astro.url.pathname.startsWith(n.href) ? 'true' : undefined}>{n.label}</a>)}
+    {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname === n.href ? 'page' : Astro.url.pathname.startsWith(n.under ?? n.href) ? 'true' : undefined}>{n.label}</a>)}
   </nav>
 </header>
 

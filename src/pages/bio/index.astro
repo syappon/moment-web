@@ -1,0 +1,57 @@
+---
+// 上にサークルの紹介、下にメンバーの紹介。名前か写真を押すと個人ページへ移る
+import { Image } from 'astro:assets';
+import Icon from '../../components/Icon.astro';
+import IconLinks from '../../components/IconLinks.astro';
+import Base from '../../layouts/Base.astro';
+import { artists } from '../../data/artists';
+import { photos } from '../../data/photos';
+import { site } from '../../data/site';
+import { circle } from '../../lib/jsonld';
+import { path } from '../../lib/url';
+
+const members = artists.map((a) => ({ ...a, src: photos.find((p) => p.id === a.photo)!.src }));
+---
+
+<Base
+  title="Bio | moment"
+  description={`音楽サークルmomentの紹介。${site.about}メンバーは${artists.map((a) => a.name).join('、')}。`}
+  jsonLd={[{ '@type': 'AboutPage', '@id': Astro.url.href + '#page', mainEntity: circle() }]}
+>
+  <section class="circle">
+    <h1 class="big">{site.name}</h1>
+    <p>{site.about}</p>
+  </section>
+  <section class="members" aria-labelledby="members">
+    <h2 class="big" id="members">Members</h2>
+    <ul class="list">
+      {members.map((a) => (
+        <li>
+          <a class="photo" href={path(`artists/${a.id}/`)} tabindex="-1" aria-hidden="true">
+            <Image src={a.src} alt="" widths={[480, 800, 1040]} sizes="(min-width: 1120px) 500px, (min-width: 860px) 46vw, 100vw" quality={80} />
+          </a>
+          <h3><a href={path(`artists/${a.id}/`)}>{a.name}<Icon name="arrow" size={18} /></a></h3>
+          <p>{a.bio}</p>
+          <IconLinks links={a.links} of={a.name} />
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .circle { display: grid; gap: 20px 40px; padding: clamp(32px, 4vw, 56px) var(--edge) clamp(56px, 7vw, 88px); }
+  p { line-height: 1.9; }
+  .members { padding: 0 var(--edge) clamp(24px, 3vw, 40px); }
+  .list { display: grid; gap: 56px 40px; margin-top: 28px; }
+  .photo { display: block; overflow: hidden; }
+  .photo :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  h3 { margin-top: 12px; font-size: 1.5rem; }
+  h3 a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; transition: color 0.15s; }
+  h3 :global(svg) { color: var(--dim); }
+  .list p { margin-block: 2px 8px; }
+  @media (hover: hover) { h3 a:hover, h3 a:hover :global(svg), .photo:hover + h3 a, .photo:hover + h3 :global(svg) { color: var(--neon); } }
+  @media (min-width: 860px) {
+    .circle, .list { grid-template-columns: 1fr 1fr; }
+  }
+</style>

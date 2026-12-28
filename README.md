@@ -11,6 +11,7 @@
 | 変えたいもの | ファイル |
 |---|---|
 | 作品、曲、BOOTH の URL | `src/data/releases.ts` |
+| サークルの紹介文（Bio ページ） | `src/data/site.ts` の `about` |
 | メンバーの紹介文と SNS | `src/data/artists.ts` |
 | 作品ごとの写真と並び順 | `src/data/photos.ts`（画像は `src/assets/photos/`） |
 | Googleフォームの URL、サイトの説明 | `src/data/site.ts` |
@@ -18,13 +19,13 @@
 - BOOTH の URL（`boothUrl`）を入れるとカートのアイコンが、Googleフォームの URL（`contactFormUrl`）を入れるとメールのアイコンが出ます。空の間は何も出ません。
 - 新しい作品の写真は `photos.ts` の `albums` の先頭に足します。写真ページに作品名のタブが増えます。1枚目は縦長の写真にします。
 - 新しい作品は `releases.ts` の先頭に足します。トップページには先頭の作品が出て、作品ページは自動でできます。
-- 画面の文字は英語とロゴが基本です。日本語は個人ページの紹介文（`artists.ts` の `bio`。トップの短い版は `short` で、改行してよい所で区切ります）だけにしています。
+- 画面の文字は英語とロゴが基本です。日本語はサークルの紹介文（`site.ts` の `about`）とメンバーの紹介文（`artists.ts` の `bio`。Bio ページと個人ページに出ます。トップの短い版は `short` で、改行してよい所で区切ります）だけにしています。
 - `bio` には確かめられる事実だけを書き、出典をコメントに残します。
 - 個人ページの SoundCloud は、本人が曲を上げると自動で新しくなります。
 - 個人ページの YouTube は、`artists.ts` の `video` に入れた動画（チャンネルのトップの固定動画）が出ます。本人が固定動画を替えたら、ここも直します。`video` が無い人は、`channel` の最新の動画が自動で出ます。
 - `links` に Instagram がある人は、個人ページに最新6件の写真が自動で出ます（公式のプロフィール埋め込み。公開アカウントのみ）。
 - SNS のロゴは `src/lib/icons.ts` にあります。
-- 書体は Helvetica Neue です。入っていない端末では、同梱の TeX Gyre Heros（Helvetica 系）で表示します。日本語は Noto Sans JP で、`artists.ts` と `releases.ts` で使っている文字だけをビルドのたびに自動で切り出します（`src/lib/jpfont.ts`）。
+- 書体は Helvetica Neue です。入っていない端末では、同梱の TeX Gyre Heros（Helvetica 系）で表示します。日本語は Noto Sans JP で、`artists.ts`、`releases.ts`、`site.ts` で使っている文字だけをビルドのたびに自動で切り出します（`src/lib/jpfont.ts`）。
 - `artists.ts` の `mono` を付けた人の個人ページは、名前と曲名だけがターミナル風の書体（JetBrains Mono）になります。
 - 人の顔や車のナンバーが読める写真は、ぼかしてから入れてください。
 

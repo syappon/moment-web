@@ -9,5 +9,7 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
+  // 以前の Artists ページは Bio に移した
+  redirects: { '/artists/': `${base.replace(/\/?$/, '/')}bio/` },
   integrations: [sitemap({ filter: (page) => !page.endsWith('/embed/') })],
 });

@@ -5,7 +5,7 @@ import { artists } from '../data/artists';
 import { path } from '../lib/url';
 ---
 
-<section id="artists" aria-label="Artists">
+<section aria-label="Members">
   {artists.map((a) => (
     <article>
       <h2><a href={path(`artists/${a.id}/`)}>{a.name}<Icon name="arrow" size={18} /></a></h2>

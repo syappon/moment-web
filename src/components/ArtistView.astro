@@ -17,7 +17,7 @@ const photo = photos.find((p) => p.id === a.photo)!;
 const tracks = releases.flatMap((r) => r.tracks.filter((t) => t.artist === a.id).map((t) => ({ ...t, release: r })));
 ---
 
-<Tabs label="Artists" items={artists.map((x) => ({ label: x.name, href: path(`artists/${x.id}/`), current: x.id === a.id }))} />
+<Tabs label="Members" items={artists.map((x) => ({ label: x.name, href: path(`artists/${x.id}/`), current: x.id === a.id }))} />
 <div id="panel" class:list={{ mono: a.mono }}>
   {a.mono && <link rel="stylesheet" href={mono} />}
   <Image class="photo" src={photo.src} alt={photo.alt} widths={[640, 1040, 1600, 2000].filter((w) => w <= photo.src.width)} sizes="(min-width: 1120px) 1040px, 100vw" quality={80} loading="eager" fetchpriority="high" />

@@ -38,6 +38,13 @@ for (const [f, { root, url }] of pages) {
   const noindex = attr('meta[name="robots"]', 'content')?.includes('noindex');
 
   const title = root.querySelector('title')?.text.trim();
+  // 転送だけのページは、行き先があるかだけを見る
+  const refresh = attr('meta[http-equiv="refresh"]', 'content')?.match(/url=(.+)/i)?.[1];
+  if (refresh) {
+    if (!exists(toFile(new URL(refresh, url.href)))) bad(`転送先がありません: ${refresh}`);
+    continue;
+  }
+
   if (!title) bad('タイトルがありません');
   if (!attr('html', 'lang')) bad('lang がありません');
 
