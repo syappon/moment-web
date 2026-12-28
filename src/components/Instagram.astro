@@ -1,0 +1,23 @@
+---
+// Instagram の最新6件。公式のプロフィール埋め込みから写真の部分だけを見せ、名前とリンクは左に出す
+import Icon from './Icon.astro';
+interface Props { url: string }
+const { url } = Astro.props;
+const user = new URL(url).pathname.replaceAll('/', '');
+---
+
+<section>
+  <a href={url} target="_blank" rel="noopener"><Icon name="instagram" />@{user}</a>
+  <div class="photos"><iframe src={`https://www.instagram.com/${user}/embed/`} title={`${user} Instagram`} loading="lazy" scrolling="no"></iframe></div>
+</section>
+
+<style>
+  section { display: grid; gap: 16px 40px; align-items: start; padding: 0 var(--edge) clamp(56px, 6vw, 96px); }
+  a { display: inline-flex; align-items: center; gap: 12px; justify-self: start; min-height: 44px; transition: color 0.15s; }
+  /* 正方形の写真が横3枚、縦2段。その上にある白い見出し（147px）は枠の外に出す。
+     幅が480pxを超えると見出しの高さが変わるので、それより広げない */
+  .photos { --head: 147px; position: relative; width: 100%; max-width: 480px; aspect-ratio: 3 / 2; overflow: hidden; background: #0d1111; }
+  iframe { position: absolute; top: calc(var(--head) * -1); left: 0; width: 100%; height: calc(100% + var(--head) + 80px); }
+  @media (hover: hover) { a:hover { color: var(--neon); } }
+  @media (min-width: 860px) { section { grid-template-columns: 1fr 480px; } }
+</style>

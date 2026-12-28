@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import IconLinks from './IconLinks.astro';
+import Instagram from './Instagram.astro';
 import Players from './Players.astro';
 import Tabs from './Tabs.astro';
 import { artists, type Artist } from '../data/artists';
@@ -10,6 +11,7 @@ import { path } from '../lib/url';
 
 interface Props { artist: Artist }
 const { artist: a } = Astro.props;
+const instagram = a.links.find((l) => l.icon === 'instagram')?.url;
 const photo = photos.find((p) => p.id === a.photo)!;
 const tracks = releases.flatMap((r) => r.tracks.filter((t) => t.artist === a.id).map((t) => ({ ...t, release: r })));
 ---
@@ -32,6 +34,7 @@ const tracks = releases.flatMap((r) => r.tracks.filter((t) => t.artist === a.id)
     </div>
   </section>
   <Players artist={a} />
+  {instagram && <Instagram url={instagram} />}
 </div>
 
 <style>

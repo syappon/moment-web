@@ -1,12 +1,12 @@
 ---
-// SoundCloud の公式プレイヤー。暗い配色が無いので、明暗を反転して夜の画面に合わせる
+// SoundCloud の公式プレイヤー。配色は標準のまま（反転して暗くすると、曲の画像まで変色する）
 interface Props { url: string; title: string }
 const { url, title } = Astro.props;
-const src = `https://w.soundcloud.com/player/?${new URLSearchParams({ url, color: '#1f8f7c', visual: 'false', show_artwork: 'false', hide_related: 'true', show_comments: 'false', show_reposts: 'false', show_teaser: 'false' })}`;
+const src = `https://w.soundcloud.com/player/?${new URLSearchParams({ url, visual: 'true', hide_related: 'true', show_comments: 'false', show_reposts: 'false', show_teaser: 'false' })}`;
 ---
 
 <iframe src={src} title={`${title} SoundCloud`} loading="lazy" allow="autoplay; encrypted-media"></iframe>
 
 <style>
-  iframe { width: 100%; height: 100%; min-height: var(--sc, 380px); background: #f7f7f7; filter: invert(0.96) hue-rotate(180deg); }
+  iframe { width: 100%; height: 100%; min-height: var(--sc, 380px); background: #0d1111; }
 </style>

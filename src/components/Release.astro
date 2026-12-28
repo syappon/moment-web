@@ -7,7 +7,7 @@ import { dots, path } from '../lib/url';
 
 interface Props {
   release: Release;
-  /** 作品ページ: 日付、イベント、曲目、ジャンルも出す */
+  /** 作品ページ: 日付、曲目、ジャンルも出す */
   full?: boolean;
 }
 const { release: r, full = false } = Astro.props;
@@ -22,7 +22,7 @@ const links = [
 <section class="gap release" id="music">
   <div>
     <Heading class="big">{full ? r.title : <a href={path(`works/${r.slug}/`)}>{r.title}</a>}</Heading>
-    {full && <p class="when"><time datetime={r.date}>{dots(r.date)}</time><br />{r.event}, {r.booth}</p>}
+    <p class="when">{full ? <><time datetime={r.date}>{dots(r.date)}</time><br />{r.event}, {r.booth}</> : r.event}</p>
     <IconLinks links={links} of={r.title} />
   </div>
   {!full && <SoundCloud url={r.soundcloudUrl} title={r.title} />}
@@ -41,7 +41,7 @@ const links = [
 </section>
 
 <style>
-  .release { display: grid; gap: 36px 40px; padding-top: clamp(28px, 3vw, 40px); }
+  .release { --sc: 480px; display: grid; gap: 36px 40px; padding-top: clamp(28px, 3vw, 40px); }
   .big { margin-bottom: 14px; }
   .big a { transition: color 0.15s; }
   .when { margin-bottom: 10px; color: var(--dim); }
