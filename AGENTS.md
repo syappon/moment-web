@@ -59,7 +59,7 @@ npm run build && npm run check
 - サイト内のリンクは `src/lib/url.ts` の `path()`、完全な URL は `absolute()` で作ります。
 - 色と余白は `src/styles/global.css` の変数（`--night`、`--text`、`--dim`、`--neon`、`--edge`）を使います。
 - 日本語を新しい場所に出すときは、`src/lib/jpfont.ts` の `used` にその文章を足します。足さないと、その文字だけ別の書体になります。
-- パッケージを足す前に、依頼した人に確かめます。
+- パッケージはなるべく足しません。必要なときは、理由を PR の説明に書いて syappon に判断してもらいます。
 
 ## 公開リポジトリです
 
