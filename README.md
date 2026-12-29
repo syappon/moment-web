@@ -14,7 +14,7 @@
 | サークルの紹介文（Bio ページ） | `src/data/site.ts` の `about` |
 | メンバーの紹介文と SNS | `src/data/artists.ts` |
 | 作品ごとの写真と並び順 | `src/data/photos.ts`（画像は `src/assets/photos/`） |
-| Googleフォームの URL、サイトの説明 | `src/data/site.ts` |
+| Googleフォームの URL、サイトの説明、一番下のバナー | `src/data/site.ts` |
 
 - BOOTH の URL（`boothUrl`）を入れるとカートのアイコンが、Googleフォームの URL（`contactFormUrl`）を入れるとメールのアイコンが出ます。空の間は何も出ません。
 - 新しい作品の写真は `photos.ts` の `albums` の先頭に足します。写真ページに作品名のタブが増えます。1枚目は縦長の写真にします。
