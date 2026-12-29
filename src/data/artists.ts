@@ -77,6 +77,7 @@ export const artists: Artist[] = [
       { icon: 'syappon', label: 'Website', url: 'https://syappon-music.com' },
       { icon: 'soundcloud', label: 'SoundCloud', url: 'https://soundcloud.com/syappon' },
       { icon: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@syappon' },
+      { icon: 'cart', label: 'Audiostock', url: 'https://audiostock.jp/artists/48805' },
     ],
   },
 ];
