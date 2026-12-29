@@ -6,10 +6,18 @@ import { site } from '../data/site';
 
 <footer>
   {site.contactFormUrl && <IconLinks links={[{ icon: 'mail', label: 'Contact', url: site.contactFormUrl }]} />}
+  <ul>
+    {site.banners.map((b) => (
+      <li><a href={b.url} target="_blank" rel="noopener"><img src={b.image.src} alt={b.alt} width={b.image.width} height={b.image.height} loading="lazy" /></a></li>
+    ))}
+  </ul>
   <p class="end"><span>© 2026 moment</span><span>Photo by {photoCredit}</span></p>
 </footer>
 
 <style>
   footer { display: grid; gap: 20px; padding: 40px var(--edge) 28px; }
+  ul { display: flex; flex-wrap: wrap; gap: 12px; }
+  a { display: block; transition: opacity 0.15s; }
+  @media (hover: hover) { a:hover { opacity: 0.7; } }
   .end { display: flex; justify-content: space-between; color: var(--dim); font-size: 0.8125rem; }
 </style>
