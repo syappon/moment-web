@@ -55,6 +55,8 @@ npm run build && npm run check
 
 GitHub 側は Settings → Pages の Custom domain に `moment-sound.com` を入れ、Enforce HTTPS をオンにします。以前の `syappon.github.io/moment-web/` へのアクセスは、GitHub が転送します。
 
+`public/google….html` は、Search Console で検索のデータを読むための確認ファイルです。消すとデータを読めなくなります。
+
 ドメインを変えるときは、`astro.config.mjs` の `site`、syappon-web の WORKS ページの埋め込み先（`works.php`、`en/works.php`、`nginx/default.conf` の `frame-src`）、Search Console の登録も変えます。
 
 ## 埋め込み用の小画面

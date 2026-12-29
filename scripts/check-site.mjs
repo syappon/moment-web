@@ -26,6 +26,11 @@ const toFile = (url) => {
 const exists = (f) => f !== null && fs.existsSync(path.join(dist, f)) && fs.statSync(path.join(dist, f)).isFile();
 
 for (const f of files.filter((f) => f.endsWith('.html'))) {
+  // Search Console の所有権の確認ファイル。ページではないので、決まった1行だけかを見る
+  if (/^google[0-9a-f]+\.html$/.test(f)) {
+    if (fs.readFileSync(path.join(dist, f), 'utf8').trim() !== `google-site-verification: ${f}`) errors.push(`${f}: 所有権の確認ファイルの中身が違います`);
+    continue;
+  }
   const root = parse(fs.readFileSync(path.join(dist, f), 'utf8'));
   pages.set(f, { root, url: new URL(f.replace(/index\.html$/, ''), home) });
 }
