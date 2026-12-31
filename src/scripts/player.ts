@@ -5,6 +5,8 @@ const stage = document.querySelector<HTMLElement>('.stage[data-youtube]');
 if (stage) {
   const tracks = [...document.querySelectorAll<HTMLAnchorElement>('a[data-track]')];
   const starts = tracks.map((a) => Number(a.dataset.start));
+  // トップページ: 背景の動画を止めずに、ポップアップで出す
+  const popup = document.querySelector<HTMLDialogElement>('dialog.popup');
   let frame: HTMLIFrameElement | null = null;
   let ready = false;
 
@@ -30,13 +32,29 @@ if (stage) {
     next.referrerPolicy = 'strict-origin-when-cross-origin';
     // 再生位置を知らせてもらうための合図
     next.addEventListener('load', () => send({ event: 'listening', id: 1 }));
-    // 1回目は動画を重ねる（トップの h1 を消さない）
+    if (popup) {
+      popup.querySelector('.screen')!.append(next);
+      frame = next;
+      popup.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      return;
+    }
     if (frame) frame.replaceWith(next);
     else stage.append(next);
     frame = next;
     stage.classList.add('playing');
     next.focus({ preventScroll: true });
   };
+
+  popup?.addEventListener('close', () => {
+    frame?.remove(); // 音も止まる
+    frame = null;
+    ready = false;
+    document.documentElement.style.overflow = '';
+  });
+  popup?.addEventListener('click', (e) => {
+    if (e.target === popup || (e.target as Element).closest('button')) popup.close();
+  });
 
   window.addEventListener('message', (e) => {
     if (e.origin !== ORIGIN || !frame || e.source !== frame.contentWindow || typeof e.data !== 'string') return;
@@ -54,7 +72,7 @@ if (stage) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       play(Number(a.dataset.start));
-      window.scrollTo({ top: stage.getBoundingClientRect().top + scrollY });
+      if (!popup) window.scrollTo({ top: stage.getBoundingClientRect().top + scrollY });
     });
   }
 }

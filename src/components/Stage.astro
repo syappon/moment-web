@@ -1,8 +1,14 @@
 ---
-// 夜景とネオン。押すと、その場で XFD の動画に切り替わる
-import { Image } from 'astro:assets';
+// 夜景とネオン。押すと XFD の動画が出る。作品ページではその場で切り替わり、トップでは背景を流したままポップアップで出す
+import { getImage, Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import NeonLogo from './NeonLogo.astro';
 import hero from '../assets/photos/tokyo-station.jpg';
+import wideFilm from '../assets/top/wide.mp4';
+import tallFilm from '../assets/top/tall.mp4';
+// それぞれの動画の最初のコマ（ネオンが点く前）
+import wideStill from '../assets/top/wide.jpg';
+import tallStill from '../assets/top/tall.jpg';
 import type { Release } from '../data/releases';
 
 interface Props {
@@ -10,18 +16,40 @@ interface Props {
   heading?: boolean;
   /** 作品ページ: 低くして、作品名と曲目を最初の画面に入れる。再生中は動画の比率に広げる */
   low?: boolean;
+  /** トップページ: ネオンが灯る動画を背景で流し続ける */
+  film?: boolean;
 }
-const { release, heading = false, low = false } = Astro.props;
+const { release, heading = false, low = false, film = false } = Astro.props;
 const Logo = heading ? 'h1' : 'div';
+// 横長の画面。下の @media と同じ条件にする。動きを減らす設定では、動画を読み込まない
+const wide = '(min-width: 860px), (orientation: landscape)';
+const motion = '(prefers-reduced-motion: no-preference)';
+const wideMotion = wide.split(', ').map((q) => `${q} and ${motion}`).join(', ');
+const stills = film ? await getImage({ src: wideStill, widths: [1040, 1920], sizes: '(min-width: 860px) 1040px, 100vw', quality: 80 }) : null;
 ---
 
-<div class:list={['stage', { low }]} data-youtube={release.youtubeId} data-title={release.title}>
-  <Image class="bg" src={hero} alt="" widths={[640, 1000]} sizes="(min-width: 860px) 1040px, 100vh" quality={84} loading="eager" fetchpriority="high" />
+<div class:list={['stage', { low, film }]} data-youtube={release.youtubeId} data-title={release.title}>
+  <picture>
+    {stills && <source media={wide} srcset={stills.srcSet.attribute} sizes={stills.attributes.sizes} />}
+    <Image class="bg" src={film ? tallStill : hero} alt="" widths={film ? [540, 1080] : [640, 1000]} sizes={film ? '100vw' : '(min-width: 860px) 1040px, 100vh'} quality={84} loading="eager" fetchpriority="high" />
+  </picture>
+  {film && (
+    <video class="loop" data-from="2.17" autoplay muted playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true">
+      <source media={wideMotion} src={wideFilm} type="video/mp4" />
+      <source media={motion} src={tallFilm} type="video/mp4" />
+    </video>
+  )}
   <Logo class="logo"><NeonLogo state="ignite" /></Logo>
   <a class="play" href={`https://www.youtube.com/watch?v=${release.youtubeId}`} data-start="0" target="_blank" rel="noopener" aria-label={`${release.title} を再生`}>
     <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
   </a>
 </div>
+{film && (
+  <dialog class="popup" aria-label={release.title}>
+    <button type="button" aria-label="閉じる"><Icon name="close" /></button>
+    <div class="screen"></div>
+  </dialog>
+)}
 
 <style>
   /* --logo はロゴの幅。cqw は .stage の幅の1% */
@@ -38,19 +66,33 @@ const Logo = heading ? 'h1' : 'div';
   @media (min-width: 860px) {
     .stage { --logo: 62cqw; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
   }
+  picture { position: absolute; inset: 0; }
+  .film .bg, .loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; filter: none; }
+  /* 動画を流せないときは、動画の中のネオンと同じ大きさで、このロゴが同じ場所に灯る */
+  @media (min-width: 860px), (orientation: landscape) { .stage.film { --logo: 41.5cqw; } }
+  @media (prefers-reduced-motion: no-preference) { .film:not(:global(.still)) .logo { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .loop { display: none; } }
+  .stage:global(.still) .loop { display: none; }
+
+  .popup { width: min(100%, 960px, (100dvh - 120px) * 16 / 9); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: var(--text); overflow: visible; }
+  .popup::backdrop { background: rgb(5 7 8 / 0.7); }
+  .popup button { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; transition: color 0.15s; }
+  .screen { aspect-ratio: 16 / 9; background: #000; }
+  .screen :global(iframe) { width: 100%; height: 100%; }
   .low { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
   @media (min-width: 600px), (orientation: landscape) { .low { --logo: 44cqw; aspect-ratio: 5 / 2; } }
   .low:global(.playing) { aspect-ratio: 16 / 9; }
   @media (max-width: 859px) and (orientation: portrait) {
-    .bg { object-position: 14% 50%; }
-    .stage:global(.playing) { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+    .stage:not(.film) .bg { object-position: 14% 50%; }
   }
   @media (hover: hover) {
     .play:hover { color: var(--neon); }
+    .popup button:hover { color: var(--neon); }
     .play:hover svg { filter: drop-shadow(0 0 8px #2fc4a8); }
   }
 </style>
 
 <script>
   import '../scripts/player';
+  import '../scripts/film';
 </script>
