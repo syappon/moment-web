@@ -34,7 +34,7 @@ const stills = film ? await getImage({ src: wideStill, widths: [1040, 1920], siz
     <Image class="bg" src={film ? tallStill : hero} alt="" widths={film ? [540, 1080] : [640, 1000]} sizes={film ? '100vw' : '(min-width: 860px) 1040px, 100vh'} quality={84} loading="eager" fetchpriority="high" />
   </picture>
   {film && (
-    <video class="loop" data-from="2.17" autoplay muted playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true">
+    <video class="loop" autoplay loop muted playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true">
       <source media={wideMotion} src={wideFilm} type="video/mp4" />
       <source media={motion} src={tallFilm} type="video/mp4" />
     </video>

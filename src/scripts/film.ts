@@ -1,4 +1,4 @@
-// トップの背景の動画。ネオンが点く所は最初の1回だけ見せ、最後まで来たら、点いたままの所（data-from 秒）に戻って流し続ける
+// トップの背景の動画。繰り返しは video の loop に任せ、ここでは流せないときの表示と、画面の向きの切り替えを受け持つ
 const video = document.querySelector<HTMLVideoElement>('.stage video');
 
 if (video) {
@@ -17,10 +17,6 @@ if (video) {
   const reload = () => { video.load(); start(); };
   landscape.addEventListener('change', reload);
   motion.addEventListener('change', reload);
-  video.addEventListener('ended', () => {
-    video.currentTime = Number(video.dataset.from);
-    start();
-  });
   // 縦長の動画は最後の候補なので、これも読めなければ流せるものが無い
   const fail = () => { if (motion.matches) stage.classList.add('still'); };
   tall.addEventListener('error', fail);
