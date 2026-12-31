@@ -24,10 +24,9 @@ const nav = [
   nav a { padding-block: 10px; }
   a[aria-current] { color: var(--neon); }
   .overlay { justify-content: flex-end; }
-  /* スマホのトップでは写真に重ね、動画が始まったら隠す */
+  /* スマホのトップでは背景の動画に重ねる */
   @media (max-width: 859px) {
-    .overlay { position: absolute; inset: 0 0 auto; z-index: 2; transition: opacity 0.3s, visibility 0.3s; }
-    :global(body:has(.stage.playing)) .overlay { opacity: 0; visibility: hidden; }
+    .overlay { position: absolute; inset: 0 0 auto; z-index: 2; }
   }
   @media (hover: hover) { a:hover { color: var(--neon); } }
 </style>
